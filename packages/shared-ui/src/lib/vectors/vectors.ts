@@ -1,6 +1,7 @@
 // Base icon vector set that's in use in the app
 export {
   heroArrowPath,
+  heroArrowLongRight,
   heroBars3,
   heroMicrophone,
   heroPlayCircle,
@@ -27,7 +28,13 @@ export {
   heroLockClosed,
   heroLockOpen,
   heroPencilSquare,
-  heroTrash
+  heroPencil,
+  heroTrash,
+  heroDocumentArrowDown,
+  heroArrowsRightLeft,
+  heroShare,
+  heroSwatch,
+  heroDocumentText
 } from '@ng-icons/heroicons/outline';
 
 export {
@@ -40,6 +47,7 @@ export {
   tablerMinus,
   tablerBuildingBroadcastTower,
   tablerHistory,
+  tablerBoxMultiple
 } from '@ng-icons/tabler-icons'
 
 // Custom vectors to add
