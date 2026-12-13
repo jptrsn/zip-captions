@@ -333,6 +333,7 @@
   "SETTINGS": {
     "TABS": {
       "appearance": "Olhar e sentir",
+      "shortcuts": "Atalhos",
       "sync": "Sincronizar",
       "sharing": "Compartilhamento",
       "obs": "OBS Estúdio",
@@ -565,7 +566,8 @@
     "edit": "Editar",
     "delete": "Excluir",
     "saveCurrent": "Salvar atual",
-    "applySaved": "Aplicar salvo"
+    "applySaved": "Aplicar salvo",
+    "pause": "Pausar"
   },
   "LABELS": {
     "menu": "Cardápio",
@@ -610,7 +612,9 @@
     "spokenLanguage": "Idioma falado",
     "uiLanguage": "Idioma da interface",
     "sameAsSpoken": "Igual ao idioma falado",
-    "wakelock": "Screen Wake"
+    "wakelock": "Screen Wake",
+    "pause": "Pausar",
+    "clearScreen": "Limpar Tela"
   },
   "HINTS": {
     "beginSpeaking": "Comece a falar ...",
@@ -755,5 +759,40 @@
     "notFollowing": "Junte-se a nós no Patreon gratuitamente para obter as atualizações mais recentes ou faça uma promessa de ajudar a levar acessibilidade a todos gratuitamente.",
     "notLoggedIn": "Faça login abaixo para ter uma melhor experiência com Zip Captions",
     "visit": "Visite-nos no Patreon"
+  },
+  "SHORTCUTS": {
+    "title": "Atalhos de teclado",
+    "enableTitle": "Ativar Atalhos de Teclado",
+    "enableDescription": "Controle os recursos de legendas e limpe a tela usando atalhos de teclado",
+    "listTitle": "Atalhos Ativos",
+    "listDescription": "Clique em qualquer botão de atalho para atribuir uma nova tecla",
+    "resetDefaults": "Restaurar padrões",
+    "pressKey": "Pressione uma tecla...",
+    "invalidKey": "Não é possível usar teclas reservadas ou predefinidas do navegador",
+    "duplicateKey": "Tecla trocada com ação em conflito",
+    "protectionNoticeTitle": "Proteção Padrão do Navegador",
+    "protectionNotice": "Para garantir que seu navegador continue a funcionar normalmente, os atalhos padrão do navegador (como zoom do navegador, navegação, impressão e teclas de função) são protegidos e não podem ser substituídos. Os atalhos de teclado só são ativados durante a legendagem ou visualização, e nunca enquanto você digita em um campo de texto.",
+    "togglePause": "Pausar / Retomar",
+    "togglePauseDesc": "Alternar pausar e retomar o reconhecimento de fala",
+    "clearScreen": "Limpar Tela",
+    "clearScreenDesc": "Limpar instantaneamente todas as legendas ao vivo e reconhecidas exibidas",
+    "increaseTextSize": "Aumentar o Tamanho do Texto",
+    "increaseTextSizeDesc": "Aumentar a fonte das legendas",
+    "decreaseTextSize": "Diminuir o tamanho do texto",
+    "decreaseTextSizeDesc": "Diminuir a fonte das legendas",
+    "increaseLineHeight": "Aumentar o espaçamento entre linhas",
+    "increaseLineHeightDesc": "Aumentar o espaçamento entre as linhas de legenda",
+    "decreaseLineHeight": "Diminuir o Espaço Entre Linhas",
+    "decreaseLineHeightDesc": "Diminuir o espaçamento entre as linhas de legenda",
+    "increaseHistory": "Aumentar Linhas na Tela",
+    "increaseHistoryDesc": "Mostrar mais linhas de legendas anteriores no ecrã",
+    "decreaseHistory": "Diminuir Linhas na Tela",
+    "decreaseHistoryDesc": "Mostrar menos linhas de legendas anteriores na tela",
+    "toggleFlow": "Alternar Fluxo de Texto",
+    "toggleFlowDesc": "Alternar entre o fluxo de legendas de baixo para cima e de cima para baixo",
+    "toggleFullscreen": "Alternar tela cheia",
+    "toggleFullscreenDesc": "Entrar ou sair da exibição em ecrã inteiro",
+    "togglePip": "Alternar Picture-in-Picture",
+    "togglePipDesc": "Destacar legendas em uma janela flutuante de Picture-in-Picture"
   }
 }

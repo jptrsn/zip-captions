@@ -333,6 +333,7 @@
   "SETTINGS": {
     "TABS": {
       "appearance": "Mira y siente",
+      "shortcuts": "Atajos",
       "sync": "Sincronización",
       "sharing": "Intercambio",
       "obs": "Estudio OBS",
@@ -565,7 +566,8 @@
     "delete": "Borrar",
     "saveCurrent": "Guardar Actual",
     "applySaved": "Aplicar Guardado",
-    "start": "Start"
+    "start": "Start",
+    "pause": "Pausar"
   },
   "LABELS": {
     "menu": "Menu",
@@ -610,7 +612,9 @@
     "uiLanguage": "Idioma de la interfaz",
     "sameAsSpoken": "Igual que el idioma hablado",
     "stop": "Stop",
-    "theme": "Tema"
+    "theme": "Tema",
+    "pause": "Pausa",
+    "clearScreen": "Borrar pantalla"
   },
   "HINTS": {
     "pipActive": "Los subtítulos se muestran en imagen en imagen",
@@ -757,5 +761,40 @@
     "notFollowing": "Únase a nosotros en Patreon de forma gratuita para obtener las últimas actualizaciones o comprométase a ayudar a brindar accesibilidad a todos de forma gratuita",
     "notLoggedIn": "Inicie sesión a continuación para disfrutar de una mejor experiencia con Zip Captions",
     "visit": "Visítanos en Patreon"
+  },
+  "SHORTCUTS": {
+    "title": "Atajos de teclado",
+    "enableTitle": "Habilitar atajos de teclado",
+    "enableDescription": "Controla las funciones de subtítulos y limpia la pantalla con atajos de teclado",
+    "listTitle": "Atajos activos",
+    "listDescription": "Haz clic en cualquier botón de atajo para asignar una nueva tecla",
+    "resetDefaults": "Restablecer valores predeterminados",
+    "pressKey": "Presiona una tecla...",
+    "invalidKey": "No se pueden usar teclas reservadas o predeterminadas del navegador",
+    "duplicateKey": "Tecla intercambiada con acción en conflicto",
+    "protectionNoticeTitle": "Protección predeterminada del navegador",
+    "protectionNotice": "Para garantizar que su navegador siga funcionando con normalidad, los atajos estándar del navegador (como el zoom del navegador, la navegación, la impresión y las teclas de función) están protegidos y no se pueden anular. Los atajos de teclado solo se activan cuando está subtitulando o viendo, y nunca mientras escribe en un campo de texto.",
+    "togglePause": "Pausar / Reanudar",
+    "togglePauseDesc": "Alternar pausar y reanudar el reconocimiento de voz",
+    "clearScreen": "Borrar pantalla",
+    "clearScreenDesc": "Borra al instante todos los subtítulos en vivo y reconocidos mostrados",
+    "increaseTextSize": "Aumentar el tamaño del texto",
+    "increaseTextSizeDesc": "Aumentar el tamaño de la fuente de los subtítulos",
+    "decreaseTextSize": "Reducir el tamaño del texto",
+    "decreaseTextSizeDesc": "Hacer la fuente de los subtítulos más pequeña",
+    "increaseLineHeight": "Aumentar el interlineado",
+    "increaseLineHeightDesc": "Aumentar el espaciado entre las líneas de subtítulos",
+    "decreaseLineHeight": "Reducir el interlineado",
+    "decreaseLineHeightDesc": "Reducir el espacio entre las líneas de subtítulos",
+    "increaseHistory": "Aumentar líneas en pantalla",
+    "increaseHistoryDesc": "Mostrar más líneas de subtítulos anteriores en pantalla",
+    "decreaseHistory": "Reducir líneas en pantalla",
+    "decreaseHistoryDesc": "Mostrar menos líneas de subtítulos anteriores en pantalla",
+    "toggleFlow": "Alternar flujo de texto",
+    "toggleFlowDesc": "Cambiar entre el flujo de subtítulos de abajo hacia arriba y de arriba hacia abajo",
+    "toggleFullscreen": "Alternar pantalla completa",
+    "toggleFullscreenDesc": "Entrar o salir de la pantalla completa",
+    "togglePip": "Alternar Picture-in-Picture",
+    "togglePipDesc": "Saca los subtítulos a una ventana flotante de Picture-in-Picture"
   }
 }

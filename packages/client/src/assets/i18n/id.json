@@ -333,6 +333,7 @@
   "SETTINGS": {
     "TABS": {
       "appearance": "Lihat & Rasakan",
+      "shortcuts": "Pintasan",
       "sync": "Sinkronisasi",
       "sharing": "Membagikan",
       "obs": "OBS Studio",
@@ -565,7 +566,8 @@
     "edit": "Sunting",
     "delete": "Menghapus",
     "saveCurrent": "Hemat Saat Ini",
-    "applySaved": "Terapkan Disimpan"
+    "applySaved": "Terapkan Disimpan",
+    "pause": "Jeda"
   },
   "LABELS": {
     "menu": "Menu",
@@ -610,7 +612,9 @@
     "documentPipExit": "Gambar keluar dalam gambar",
     "spokenLanguage": "Bahasa yang diucapkan",
     "uiLanguage": "Bahasa antarmuka",
-    "sameAsSpoken": "Sama dengan bahasa yang diucapkan"
+    "sameAsSpoken": "Sama dengan bahasa yang diucapkan",
+    "pause": "Jeda",
+    "clearScreen": "Bersihkan Layar"
   },
   "HINTS": {
     "beginSpeaking": "Mulailah berbicara ...",
@@ -755,5 +759,40 @@
     "notFollowing": "Bergabunglah dengan kami di Patreon secara gratis untuk mendapatkan pembaruan terkini, atau buatlah janji untuk membantu memberikan aksesibilitas kepada semua orang secara gratis.",
     "notLoggedIn": "Masuk di bawah untuk mengaktifkan pengalaman yang lebih baik dengan Zip Caption",
     "visit": "Kunjungi kami di Patreon"
+  },
+  "SHORTCUTS": {
+    "title": "Pintasan Papan Ketik",
+    "enableTitle": "Aktifkan Pintasan Papan Ketik",
+    "enableDescription": "Kontrol fitur takarir dan bersihkan layar menggunakan pintasan papan ketik",
+    "listTitle": "Pintasan Aktif",
+    "listDescription": "Klik tombol pintasan mana pun untuk menentukan tombol baru",
+    "resetDefaults": "Atur Ulang ke Default",
+    "pressKey": "Tekan sebuah tombol...",
+    "invalidKey": "Tombol yang dicadangkan atau tombol default browser tidak dapat digunakan",
+    "duplicateKey": "Tombol ditukar dengan tindakan yang bentrok",
+    "protectionNoticeTitle": "Perlindungan Default Browser",
+    "protectionNotice": "Untuk memastikan browser Anda terus berfungsi normal, pintasan browser standar (seperti zoom browser, navigasi, pencetakan, dan tombol F) dilindungi dan tidak dapat ditimpa. Pintasan papan tombol hanya aktif saat membuat teks atau menonton, dan tidak pernah saat mengetik di kolom teks.",
+    "togglePause": "Jeda / Lanjutkan",
+    "togglePauseDesc": "Alihkan jeda dan lanjutkan pengenalan suara",
+    "clearScreen": "Bersihkan Layar",
+    "clearScreenDesc": "Hapus semua teks langsung dan teks yang dikenali yang ditampilkan secara instan",
+    "increaseTextSize": "Perbesar Ukuran Teks",
+    "increaseTextSizeDesc": "Perbesar font teks",
+    "decreaseTextSize": "Kecilkan Ukuran Teks",
+    "decreaseTextSizeDesc": "Perkecil font teks",
+    "increaseLineHeight": "Tingkatkan Jarak Baris",
+    "increaseLineHeightDesc": "Tambahkan jarak antar baris teks",
+    "decreaseLineHeight": "Kurangi Jarak Baris",
+    "decreaseLineHeightDesc": "Kurangi jarak antar baris teks",
+    "increaseHistory": "Tambahkan Baris di Layar",
+    "increaseHistoryDesc": "Tampilkan lebih banyak baris teks terjemahan terdahulu di layar",
+    "decreaseHistory": "Kurangi Baris di Layar",
+    "decreaseHistoryDesc": "Tampilkan lebih sedikit baris caption terdahulu di layar",
+    "toggleFlow": "Alihkan Aliran Teks",
+    "toggleFlowDesc": "Beralih antara alur teks dari bawah ke atas dan dari atas ke bawah",
+    "toggleFullscreen": "Alihkan Layar Penuh",
+    "toggleFullscreenDesc": "Masuk atau keluar dari tampilan layar penuh",
+    "togglePip": "Alihkan Picture-in-Picture",
+    "togglePipDesc": "Keluarkan teks ke jendela melayang Picture-in-Picture"
   }
 }
