@@ -20,5 +20,16 @@
   "SETTINGS.TRANSLATION.resetBySpokenLanguage": "Notice shown briefly on screen after the user changes the language they speak. Translation of the live captions was switched off because its language pair no longer applies; the user can switch it on again and choose a new translation language.",
   "SETTINGS.TRANSLATION.modeOriginalOnly": "Option for what the caption screen shows while translation is on: only the original, spoken-language captions, without the translated ones. Short label, like 'Split' and 'Translated only' next to it.",
   "SETTINGS.TRANSLATION.modeOriginalOnlyDesc": "Description of the 'Original only' display option: this screen shows only the spoken-language captions, while people watching a broadcast of the session still get the translated captions.",
-  "CONNECTIONS.connecting": "Status text while the app is in the middle of connecting; use a progressive form such as 'Connecting to OBS'."
+  "CONNECTIONS.connecting": "Status text while the app is in the middle of connecting; use a progressive form such as 'Connecting to OBS'.",
+  "SETTINGS.TABS.shortcuts": "A very short tab title, one or two words, meaning keyboard key combinations (hotkeys). It does not mean desktop icons or file links. Plain text on one line, no formatting.",
+  "LABELS.clearScreen": "Button that erases the captions from the screen. 'Clear' is an imperative verb (erase), not the adjective 'clean'.",
+  "SHORTCUTS.clearScreen": "Name of the action that erases the captions from the screen. 'Clear' is a verb (erase), not the adjective 'clean'.",
+  "SHORTCUTS.listTitle": "Heading above the list of keyboard shortcuts currently in use. 'Active' is an adjective (current, in effect), not the verb 'activate'. Shortcuts are keyboard key combinations, not desktop icons.",
+  "SHORTCUTS.listDescription": "Instruction: click one of the buttons that shows a keyboard shortcut, then choose a new keyboard key for it. 'Shortcut' means keyboard shortcut, not a file link.",
+  "SHORTCUTS.resetDefaults": "Label of a small button that restores the default keyboard shortcuts. It must be very short, at most about 20 characters, for example the equivalent of 'Default values' or 'Restore defaults'.",
+  "SHORTCUTS.pressKey": "Prompt shown while the app waits for the user to press the one keyboard key they want to assign. It does not mean 'press any key to continue'.",
+  "SHORTCUTS.duplicateKey": "Notice: the chosen keyboard key was already used by another action, so the two actions exchanged their keys. 'Swapped' means exchanged.",
+  "SHORTCUTS.increaseHistory": "Action that increases how many lines of earlier captions stay visible on the screen.",
+  "SHORTCUTS.decreaseHistoryDesc": "Description of an action that reduces how many lines of earlier captions stay visible on the screen.",
+  "SHORTCUTS.togglePipDesc": "Description of a keyboard shortcut: it shows the captions in a small floating Picture-in-Picture window. Use the ordinary, formal verb for 'show' or 'open'. Never use slang. It does not mean create or populate captions. 'Floating' means the window hovers above other windows; it has nothing to do with water or swimming."
 }
