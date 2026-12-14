@@ -1,5 +1,5 @@
-<details #menu class="dropdown dropdown-end flex z-10">
-  <summary class="btn btn-circle btn-ghost text-2xl" role="button" [ngClass]="{'btn-sm': smallIcon()}" aria-label="OBS Studio">
+<details #menu class="dropdown dropdown-end dropdown-bottom z-10">
+  <summary class="btn btn-circle btn-ghost text-2xl flex" role="button" [ngClass]="{'btn-sm': smallIcon()}" aria-label="OBS Studio">
     <div class="indicator">
       <ng-container [ngSwitch]="state()">
         <span *ngSwitchCase="ConnectionStates.connected" class="indicator-item badge" [ngClass]="{'badge-success': streamingActive(), 'badge-primary': !streamingActive(), 'indicator-item-small': smallIcon()}"></span>

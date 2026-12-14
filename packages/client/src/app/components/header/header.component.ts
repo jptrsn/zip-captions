@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnDestroy, OnInit, Renderer2, Signal, ViewChild, ViewEncapsulation, WritableSignal, computed, effect, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, OnInit, Renderer2, Signal, ViewChild, ViewEncapsulation, WritableSignal, computed, effect, signal } from '@angular/core';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
 
 import { animate, style, transition, trigger } from '@angular/animations';
@@ -73,9 +73,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
       filter((ev) => ev instanceof NavigationStart),
       takeUntil(this.onDestroy$)
     ).subscribe((ev) => {
-      if (this.menuElement?.nativeElement) {
-        this.renderer.removeAttribute(this.menuElement.nativeElement, 'open')
-      }
+      this.closeMenu();
     })
 
     this.menuItems = [
@@ -130,10 +128,38 @@ export class HeaderComponent implements OnInit, OnDestroy {
     return (this.router.url ?? '').split('?')[0].startsWith('/stream/');
   }
 
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const menu = this.menuElement?.nativeElement as HTMLElement | undefined;
+    if (!menu?.hasAttribute('open')) {
+      return;
+    }
+    if (!(event.target instanceof Node) || !menu.contains(event.target)) {
+      this.closeMenu();
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    const menu = this.menuElement?.nativeElement as HTMLElement | undefined;
+    if (!menu?.hasAttribute('open')) {
+      return;
+    }
+    const focusInside = document.activeElement instanceof Node && menu.contains(document.activeElement);
+    this.closeMenu();
+    if (focusInside) {
+      (menu.querySelector('summary') as HTMLElement | null)?.focus();
+    }
+  }
+
   logout(): void {
     this.store.dispatch(AuthActions.logout());
+    this.closeMenu();
+  }
+
+  private closeMenu(): void {
     if (this.menuElement?.nativeElement) {
-      this.renderer.removeAttribute(this.menuElement.nativeElement, 'open')
+      this.renderer.removeAttribute(this.menuElement.nativeElement, 'open');
     }
   }
 }

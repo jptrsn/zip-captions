@@ -61,8 +61,8 @@
   <app-obs-connection-status *ngIf="showObsConnectionState()" [small]="isActive()"></app-obs-connection-status>
 
   <!-- Nav menu -->
-  <details #menu class="dropdown dropdown-end flex z-10" *ngIf="!isActive()">
-    <summary data-testid="zc-header-menu" class="btn btn-circle btn-ghost text-2xl" role="button" [ngClass]="{'btn-sm': windowControlsOverlay()}" [attr.aria-label]="'LABELS.menu' | translate">
+  <details #menu class="dropdown dropdown-end dropdown-bottom z-10" *ngIf="!isActive()">
+    <summary data-testid="zc-header-menu" class="btn btn-circle btn-ghost text-2xl flex" role="button" [ngClass]="{'btn-sm': windowControlsOverlay()}" [attr.aria-label]="'LABELS.menu' | translate">
       <ng-icon name="heroBars3"></ng-icon>
     </summary>
     <div class="dropdown-content w-64">
