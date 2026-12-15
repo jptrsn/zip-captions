@@ -121,4 +121,43 @@ describe('HeaderComponent', () => {
     expect(fixture.debugElement.query(By.css('app-audio-input-enable'))).toBeDefined();
     expect(fixture.debugElement.query(By.css('app-recognition-enable'))).toBeNull();
   }));
+
+  describe('navigation menu', () => {
+    beforeEach(() => {
+      store.overrideSelector(recognitionStatusSelector, RecognitionStatus.uninitialized);
+      store.refreshState();
+      fixture.detectChanges();
+    });
+
+    const getMenuDetails = (): HTMLDetailsElement => {
+      const summary = fixture.debugElement.query(By.css('[data-testid="zc-header-menu"]')).nativeElement as HTMLElement;
+      return summary.closest('details') as HTMLDetailsElement;
+    };
+
+    it('uses dropdown-bottom without flex on the details container', () => {
+      const details = getMenuDetails();
+      expect(details.classList).toContain('dropdown');
+      expect(details.classList).toContain('dropdown-end');
+      expect(details.classList).toContain('dropdown-bottom');
+      expect(details.classList).not.toContain('flex');
+    });
+
+    it('closes on outside click but stays open when clicking inside dropdown content', () => {
+      const details = getMenuDetails();
+      details.setAttribute('open', '');
+      const content = details.querySelector('.dropdown-content') as HTMLElement;
+      content.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      expect(details.hasAttribute('open')).toBe(true);
+
+      document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      expect(details.hasAttribute('open')).toBe(false);
+    });
+
+    it('closes when Escape is pressed', () => {
+      const details = getMenuDetails();
+      details.setAttribute('open', '');
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      expect(details.hasAttribute('open')).toBe(false);
+    });
+  });
 });
