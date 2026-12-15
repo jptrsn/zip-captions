@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, Renderer2, Signal, ViewChild, WritableSignal, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, Input, Renderer2, Signal, ViewChild, WritableSignal, signal } from '@angular/core';
 import { ObsConnectionState } from '../../reducers/obs.reducer';
 import { AppPlatform, AppState } from '../../models/app.model';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -69,6 +69,30 @@ export class ObsConnectionStatusComponent {
   reconnect(): void {
     this.store.dispatch(ObsActions.reconnect());
     this._closeMenu();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const menu = this.menuElement?.nativeElement as HTMLElement | undefined;
+    if (!menu?.hasAttribute('open')) {
+      return;
+    }
+    if (!(event.target instanceof Node) || !menu.contains(event.target)) {
+      this._closeMenu();
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    const menu = this.menuElement?.nativeElement as HTMLElement | undefined;
+    if (!menu?.hasAttribute('open')) {
+      return;
+    }
+    const focusInside = document.activeElement instanceof Node && menu.contains(document.activeElement);
+    this._closeMenu();
+    if (focusInside) {
+      (menu.querySelector('summary') as HTMLElement | null)?.focus();
+    }
   }
 
   private _closeMenu(): void {

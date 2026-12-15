@@ -82,4 +82,35 @@ describe('ObsConnectionStatusComponent', () => {
     expect(dispatch).toHaveBeenCalledWith(RecognitionActions.connect({ id: 'default' }));
     expect(dispatch).not.toHaveBeenCalledWith(AudioStreamActions.connectStream({ id: 'default' }));
   });
+
+  describe('dropdown menu', () => {
+    it('uses dropdown-bottom without flex on the details container', () => {
+      create();
+      const details = fixture.nativeElement.querySelector('details') as HTMLDetailsElement;
+      expect(details.classList).toContain('dropdown');
+      expect(details.classList).toContain('dropdown-end');
+      expect(details.classList).toContain('dropdown-bottom');
+      expect(details.classList).not.toContain('flex');
+    });
+
+    it('closes on outside click but stays open when clicking inside dropdown content', () => {
+      create();
+      const details = fixture.nativeElement.querySelector('details') as HTMLDetailsElement;
+      details.setAttribute('open', '');
+      const content = details.querySelector('.dropdown-content') as HTMLElement;
+      content.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      expect(details.hasAttribute('open')).toBe(true);
+
+      document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      expect(details.hasAttribute('open')).toBe(false);
+    });
+
+    it('closes when Escape is pressed', () => {
+      create();
+      const details = fixture.nativeElement.querySelector('details') as HTMLDetailsElement;
+      details.setAttribute('open', '');
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      expect(details.hasAttribute('open')).toBe(false);
+    });
+  });
 });
