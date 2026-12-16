@@ -6,6 +6,7 @@ import { PatreonChargeAttributes, PatreonMembersCreateWebhookPayload, PatreonPle
 import { createHmac } from 'crypto';
 import { User } from './modules/user/models/user.model';
 import { CreditAdd, CreditProvider } from './modules/user/models/credit-add.model';
+import { changeCreditBalance } from './modules/user/credit-balance';
 
 @Injectable()
 export class AppService {
@@ -29,8 +30,9 @@ export class AppService {
     const id = userObject?.id;
     const displayName = userObject?.attributes?.full_name || data.attributes.full_name;
 
-    if (!email || !id || !displayName) {
-      console.log('field missing for update', email, id, displayName);
+    // The name is empty for a patron who hides their identity
+    if (!email || !id) {
+      console.log('field missing for update', email, id);
       throw new BadRequestException();
     }
 
@@ -39,8 +41,9 @@ export class AppService {
       status: data.attributes.is_follower ? 'follower' : 'member',
       email,
       displayName,
-      amountCents: data.attributes.will_pay_amount_cents,
-      totalContribution: data.attributes.lifetime_support_cents
+      amountCents: data.attributes.will_pay_amount_cents ?? data.attributes.pledge_amount_cents,
+      totalContribution: data.attributes.lifetime_support_cents,
+      deletedAt: null
     }
     if (data.relationships.currently_entitled_tiers) {
       record.tiers = JSON.stringify(data.relationships.currently_entitled_tiers.data);
@@ -64,8 +67,9 @@ export class AppService {
     const id = userObject?.id;
     const displayName = userObject?.attributes.full_name || data.attributes.full_name;
 
-    if (!email || !id || !displayName) {
-      console.log('field missing for update', email, id, displayName);
+    // The name is empty for a patron who hides their identity
+    if (!email || !id) {
+      console.log('field missing for update', email, id);
       throw new BadRequestException();
     }
 
@@ -74,7 +78,7 @@ export class AppService {
       status: 'deleted',
       email,
       displayName,
-      amountCents: data.attributes.will_pay_amount_cents,
+      amountCents: data.attributes.will_pay_amount_cents ?? data.attributes.pledge_amount_cents,
       totalContribution: data.attributes.lifetime_support_cents,
       deletedAt: new Date()
     }
@@ -102,7 +106,8 @@ export class AppService {
       status: 'pledge',
       email: userObject.attributes.email,
       displayName: userObject.attributes.full_name,
-      amountCents: data.attributes.amount_cents ?? data.attributes.will_pay_amount_cents
+      amountCents: data.attributes.amount_cents ?? data.attributes.will_pay_amount_cents,
+      deletedAt: null
     }
     if (data.relationships.currently_entitled_tiers) {
       record.tiers = JSON.stringify(data.relationships.currently_entitled_tiers.data);
@@ -130,6 +135,7 @@ export class AppService {
       email: userObject.attributes.email,
       displayName: userObject.attributes.full_name,
       amountCents: data.attributes.pledge_amount_cents ?? data.attributes.will_pay_amount_cents,
+      deletedAt: null
     }
     if (data.attributes.pledge_relationship_start) {
       record.startDate = new Date(data.attributes.pledge_relationship_start)
@@ -178,7 +184,15 @@ export class AppService {
     if (!supporter) {
       supporter = new this.supporterModel(record);
     } else {
+      if (record.id && supporter.id !== record.id) {
+        // The email now belongs to another patron, whose own charges have not been credited
+        supporter.set('lastCreditedChargeDate', undefined);
+      }
       for (const k of Object.keys(record)) {
+        if (record[k] === undefined) {
+          // Not in this event: keep what is stored
+          continue;
+        }
         if (record[k] === null) {
           // `delete` does nothing on a Mongoose document; set() with undefined removes the field
           supporter.set(k, undefined);
@@ -204,39 +218,46 @@ export class AppService {
   /**
    * Tops the supporter's credit up to the cap, once per successful charge. Patreon reports a charge with
    * members:update, but sends the same event (with the same last charge) for any other change to the member, so the
-   * date of the charge is recorded and later events for it add nothing.
+   * date of the charge is recorded and later events for it add nothing. Free trials and gifted memberships get nothing.
    */
   private async creditLatestCharge(supporter: SupporterDocument, attributes: PatreonChargeAttributes): Promise<void> {
-    const capStr = process.env.PATREON_TOKEN_BALANCE_CAP;
-    if (!capStr || attributes.last_charge_status !== 'Paid' || attributes.patron_status !== 'active_patron' || !attributes.last_charge_date) {
+    const cap = parseInt(process.env.PATREON_TOKEN_BALANCE_CAP);
+    if (!cap || attributes.last_charge_status !== 'Paid' || attributes.patron_status !== 'active_patron') {
       return;
     }
-    const chargeDate = new Date(attributes.last_charge_date);
+    // A missing total is unknown rather than zero, so it does not rule out a payment
+    const totalPaid = attributes.campaign_lifetime_support_cents ?? attributes.lifetime_support_cents;
+    if (attributes.is_free_trial || attributes.is_gifted || totalPaid === 0) {
+      return;
+    }
+    const chargeDate = new Date(attributes.last_charge_date ?? NaN);
+    if (isNaN(chargeDate.getTime())) {
+      return;
+    }
     if (supporter.lastCreditedChargeDate && chargeDate <= supporter.lastCreditedChargeDate) {
       return;
     }
 
     const user = await this.userModel.findOne({ primaryEmail: supporter.email });
-    if (!user) {
+    const balance = user && await changeCreditBalance(this.userModel, user.id, (current) => Math.max(current, cap));
+    if (!balance) {
       // Not recorded as credited, so a later event for this charge still counts once the account exists
       this.logger.warn(`No account matches the email of Patreon supporter ${supporter.id}: no credit added`);
       return;
     }
 
-    const curr = user.creditBalance ?? 0;
-    const addAmount = parseInt(capStr) - curr;
-    if (addAmount > 0) {
+    // After the balance, so that the record never shows credit the user did not get
+    const added = balance.after - balance.before;
+    if (added > 0) {
       const balanceAdd = new this.creditAdd({
         userId: user.id,
         provider: CreditProvider.MONTHLY_PATREON,
-        creditsAdded: addAmount
+        creditsAdded: added
       });
       await balanceAdd.save();
-      user.creditBalance = curr + addAmount;
-      await user.save();
     }
     supporter.lastCreditedChargeDate = chargeDate;
     await supporter.save();
-    this.logger.log(`Patreon supporter ${supporter.id}: ${Math.max(0, addAmount)} credits added`);
+    this.logger.log(`Patreon supporter ${supporter.id}: ${added} credits added`);
   }
 }

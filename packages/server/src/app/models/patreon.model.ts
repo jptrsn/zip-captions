@@ -3,6 +3,10 @@ export interface PatreonChargeAttributes {
   last_charge_date?: string | null;
   last_charge_status?: string | null; // 'Paid', 'Declined', ...
   patron_status?: string | null; // 'active_patron', 'declined_patron', 'former_patron', or null for a free member
+  is_free_trial?: boolean | null;
+  is_gifted?: boolean | null;
+  campaign_lifetime_support_cents?: number | null;
+  lifetime_support_cents?: number | null;
 }
 
 export interface PatreonMembersCreateWebhookPayload extends PatreonWebhookData {
@@ -21,7 +25,8 @@ export interface PatreonMembersCreateWebhookPayload extends PatreonWebhookData {
     patron_status: string | null,
     pledge_cadence: string | null,
     pledge_relationship_start: string; // '2024-08-08T00:59:34.874+00:00',
-    will_pay_amount_cents: number;
+    will_pay_amount_cents?: number; // API v2
+    pledge_amount_cents?: number; // API v1 only
   }
 }
 
