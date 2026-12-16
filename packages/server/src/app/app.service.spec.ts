@@ -1,10 +1,11 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, Logger } from '@nestjs/common';
 import { createHmac } from 'crypto';
 import { model } from 'mongoose';
 import { AppService } from './app.service';
 import { Supporter, SupporterSchema } from './models/supporter.model';
 import { CreditAdd, CreditAddSchema } from './modules/user/models/credit-add.model';
 import { User, UserSchema } from './modules/user/models/user.model';
+import { InMemoryCollection } from '../../test/in-memory-model';
 
 type Payload = Parameters<AppService['upsertMember']>[0];
 
@@ -19,31 +20,20 @@ describe('AppService', () => {
   const UserModel = model<User>('AppServiceSpecUser', UserSchema);
   const CreditModel = model<CreditAdd>('AppServiceSpecCredit', CreditAddSchema);
   let service: AppService;
-  let supporters: Supporter[];
-  let users: User[];
-  let creditSave: jest.SpyInstance;
-  let userSave: jest.SpyInstance;
-  let supporterSave: jest.SpyInstance;
-  let credits: CreditAdd[];
+  let supporters: InMemoryCollection;
+  let users: InMemoryCollection;
+  let credits: InMemoryCollection;
+  let warn: jest.SpyInstance;
 
   const env = { ...process.env };
 
   beforeEach(() => {
-    supporters = [];
-    users = [];
-    credits = [];
+    supporters = new InMemoryCollection(SupporterModel);
+    users = new InMemoryCollection(UserModel);
+    credits = new InMemoryCollection(CreditModel);
     jest.spyOn(console, 'log').mockImplementation(() => undefined);
-    supporterSave = jest.spyOn(SupporterModel.prototype, 'save').mockImplementation(function () { return Promise.resolve(this); });
-    userSave = jest.spyOn(UserModel.prototype, 'save').mockImplementation(function () { return Promise.resolve(this); });
-    creditSave = jest.spyOn(CreditModel.prototype, 'save').mockImplementation(function () { credits.push(this.toObject()); return Promise.resolve(this); });
-    jest.spyOn(SupporterModel, 'findOne').mockImplementation((async (q: Record<string, unknown>) => {
-      const hit = supporters.find((s) => Object.entries(q).every(([k, v]) => (s as unknown as Record<string, unknown>)[k] === v));
-      return hit ? new SupporterModel(hit) : null;
-    }) as never);
-    jest.spyOn(UserModel, 'findOne').mockImplementation((async (q: Record<string, unknown>) => {
-      const hit = users.find((u) => Object.entries(q).every(([k, v]) => (u as unknown as Record<string, unknown>)[k] === v));
-      return hit ? new UserModel(hit) : null;
-    }) as never);
+    jest.spyOn(Logger.prototype, 'log').mockImplementation(() => undefined);
+    warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
     service = new AppService(SupporterModel as never, UserModel as never, CreditModel as never);
     process.env['PATREON_TOKEN_BALANCE_CAP'] = '180000';
     process.env['SESSION_SECRET'] = 'secret';
@@ -81,11 +71,32 @@ describe('AppService', () => {
     it('rejects a member whose Patreon user is missing', async () => {
       await expect(service.upsertMember(member({ email: 'm@example.com', full_name: 'Mem Ber' }, {}, []))).rejects.toThrow(BadRequestException);
     });
+
+    it('records a member who hides their name', async () => {
+      const hidden = { ...patreonUser, attributes: { email: 'patron@example.com', full_name: '' } };
+      const supporter = await service.upsertMember(member({ will_pay_amount_cents: 500, full_name: '' }, {}, [hidden]));
+      expect(supporter).toMatchObject({ id: 'pu1', amountCents: 500 });
+    });
+
+    it('takes the amount from the v1 field when there is no v2 one, and keeps the stored amount when there is neither', async () => {
+      await service.upsertMember(member({ pledge_amount_cents: 300 }));
+      expect(supporters.docs[0]).toMatchObject({ amountCents: 300 });
+      await service.upsertMember(member({}));
+      expect(supporters.docs).toHaveLength(1);
+      expect(supporters.docs[0]).toMatchObject({ amountCents: 300 });
+    });
+
+    it.each(['upsertMember', 'createPledge', 'updatePledge'] as const)('%s brings back a supporter who was marked deleted', async (method) => {
+      supporters.add({ id: 'pu1', email: 'patron@example.com', status: 'deleted', deletedAt: new Date() });
+      await service[method](member({ last_charge_status: 'Paid', patron_status: 'active_patron' }));
+      expect(supporters.docs).toHaveLength(1);
+      expect(await service.findSupporter({ email: 'patron@example.com', deletedAt: null })).not.toBeNull();
+    });
   });
 
   describe('markMemberDeleted', () => {
     it('marks the supporter deleted and drops the tiers when the member has none', async () => {
-      supporters.push({ id: 'pu1', email: 'patron@example.com', status: 'member', tiers: '[1]' });
+      supporters.add({ id: 'pu1', email: 'patron@example.com', status: 'member', tiers: '[1]' });
       const supporter = await service.markMemberDeleted(member({ will_pay_amount_cents: 0 }, {}));
       expect(supporter.status).toBe('deleted');
       expect(supporter.deletedAt).toBeInstanceOf(Date);
@@ -125,64 +136,143 @@ describe('AppService', () => {
       expect(supporter.status).toBe('lapsed');
     });
 
-    describe('monthly credit', () => {
-      const memberPaid = () => paid({ patron_status: 'member' });
+    it('takes the amount from the API v2 field when there is no v1 one', async () => {
+      const supporter = await service.updatePledge(paid({ pledge_amount_cents: undefined, will_pay_amount_cents: 300 }));
+      expect(supporter.amountCents).toBe(300);
+    });
+  });
 
-      it('tops a paying member\'s credit up to the cap and records the addition', async () => {
-        users.push({ id: 'u1', primaryEmail: 'patron@example.com', creditBalance: 1000 });
-        await service.updatePledge(memberPaid());
-        expect(credits).toHaveLength(1);
-        expect(credits[0]).toMatchObject({ userId: 'u1', provider: 'Monthly Patreon support', creditsAdded: 179000 });
-        expect(userSave).toHaveBeenCalledTimes(1);
-      });
+  describe('credit for a charge', () => {
+    // The fields of an API v2 member, per Patreon's documentation (not taken from a real delivery)
+    const charged = (extra: Record<string, unknown> = {}) => member({
+      last_charge_status: 'Paid', patron_status: 'active_patron', last_charge_date: '2026-02-01T00:00:00Z',
+      will_pay_amount_cents: 500, currently_entitled_amount_cents: 500, lifetime_support_cents: 1500, is_follower: false, ...extra,
+    });
+    const account = (creditBalance?: number) => users.add({ id: 'u1', primaryEmail: 'patron@example.com', creditBalance });
+    const balance = () => users.docs[0]['creditBalance'];
 
-      it('treats a user with no balance as having none', async () => {
-        users.push({ id: 'u1', primaryEmail: 'patron@example.com' });
-        await service.updatePledge(memberPaid());
-        expect(credits[0].creditsAdded).toBe(180000);
-      });
+    it.each(['upsertMember', 'createPledge', 'updatePledge'] as const)('%s tops a paying patron up to the cap and records the addition', async (method) => {
+      account(1000);
+      await service[method](charged());
+      expect(balance()).toBe(180000);
+      expect(credits.docs).toHaveLength(1);
+      expect(credits.docs[0]).toMatchObject({ userId: 'u1', provider: 'Monthly Patreon support', creditsAdded: 179000 });
+      expect(supporters.docs[0]).toMatchObject({ lastCreditedChargeDate: new Date('2026-02-01T00:00:00Z') });
+    });
 
-      it('adds nothing to a user who is at or above the cap', async () => {
-        users.push({ id: 'u1', primaryEmail: 'patron@example.com', creditBalance: 180000 });
-        await service.updatePledge(memberPaid());
-        expect(creditSave).not.toHaveBeenCalled();
-        expect(userSave).not.toHaveBeenCalled();
-      });
+    it('treats a user with no balance as having none', async () => {
+      account();
+      await service.upsertMember(charged());
+      expect(balance()).toBe(180000);
+      expect(credits.docs[0]).toMatchObject({ creditsAdded: 180000 });
+    });
 
-      it('adds nothing when there is no account for the supporter\'s email', async () => {
-        await service.updatePledge(memberPaid());
-        expect(creditSave).not.toHaveBeenCalled();
-      });
+    it('credits a charge once, however many events report it, and then credits the next one', async () => {
+      account(0);
+      await service.upsertMember(charged());
+      users.docs[0]['creditBalance'] = 500;
+      await service.upsertMember(charged());
+      await service.updatePledge(charged());
+      await service.upsertMember(charged({ last_charge_date: '2026-01-01T00:00:00Z' }));
+      expect(balance()).toBe(500);
+      await service.upsertMember(charged({ last_charge_date: '2026-03-01T00:00:00Z' }));
+      expect(balance()).toBe(180000);
+      expect(credits.docs).toHaveLength(2);
+    });
 
-      it('adds nothing when no cap is configured', async () => {
-        delete process.env['PATREON_TOKEN_BALANCE_CAP'];
-        users.push({ id: 'u1', primaryEmail: 'patron@example.com', creditBalance: 0 });
-        await service.updatePledge(memberPaid());
-        expect(creditSave).not.toHaveBeenCalled();
-      });
+    it('records one addition when two events for a charge arrive together', async () => {
+      account(1000);
+      supporters.add({ id: 'pu1', email: 'patron@example.com', status: 'member' });
+      await Promise.all([service.upsertMember(charged()), service.updatePledge(charged())]);
+      expect(balance()).toBe(180000);
+      expect(credits.docs).toHaveLength(1);
+    });
 
-      it('adds nothing for a patron whose status is not "member", or whose charge did not succeed', async () => {
-        users.push({ id: 'u1', primaryEmail: 'patron@example.com', creditBalance: 0 });
-        await service.updatePledge(paid({ patron_status: 'active_patron' }));
-        await service.updatePledge(paid({ patron_status: 'member', last_charge_status: 'Declined' }));
-        expect(creditSave).not.toHaveBeenCalled();
-      });
+    it.each([180000, 250000])('leaves a balance of %d alone, but counts the charge, so spending does not refill before the next one', async (current) => {
+      account(current);
+      await service.upsertMember(charged());
+      expect(balance()).toBe(current);
+      expect(credits.docs).toHaveLength(0);
+      expect(supporters.docs[0]).toMatchObject({ lastCreditedChargeDate: new Date('2026-02-01T00:00:00Z') });
+    });
 
-      it('adds nothing when the pledge or lifetime amount is zero', async () => {
-        users.push({ id: 'u1', primaryEmail: 'patron@example.com', creditBalance: 0 });
-        await service.updatePledge(paid({ patron_status: 'member', campaign_pledge_amount_cents: 0 }));
-        expect(creditSave).not.toHaveBeenCalled();
-      });
+    it('credits a patron whose email still has another patron\'s record, whatever that one was credited for', async () => {
+      account(0);
+      supporters.add({ id: 'pu0', email: 'patron@example.com', status: 'member', lastCreditedChargeDate: new Date('2026-02-15T00:00:00Z') });
+      await service.upsertMember(charged());
+      expect(balance()).toBe(180000);
+      expect(supporters.docs[0]).toMatchObject({ id: 'pu1', lastCreditedChargeDate: new Date('2026-02-01T00:00:00Z') });
+    });
+
+    it('credits a patron who hides their name', async () => {
+      account(0);
+      const hidden = { ...patreonUser, attributes: { email: 'patron@example.com', full_name: '' } };
+      await service.upsertMember({ ...charged(), included: [hidden] } as unknown as Payload);
+      expect(balance()).toBe(180000);
+    });
+
+    it('can be repeated after a failure to record the charge', async () => {
+      account(1000);
+      supporters.add({ id: 'pu1', email: 'patron@example.com', status: 'member' });
+      jest.spyOn(CreditModel.prototype, 'save').mockRejectedValueOnce(new Error('database down'));
+      await expect(service.upsertMember(charged())).rejects.toThrow('database down');
+      expect(supporters.docs[0]['lastCreditedChargeDate']).toBeUndefined();
+      await service.upsertMember(charged());
+      expect(balance()).toBe(180000);
+      expect(supporters.docs[0]).toMatchObject({ lastCreditedChargeDate: new Date('2026-02-01T00:00:00Z') });
+    });
+
+    it('matches the account whatever the case of the Patreon email', async () => {
+      account(0);
+      const mixed = { ...patreonUser, attributes: { ...patreonUser.attributes, email: 'Patron@Example.com' } };
+      const payload = { ...charged(), included: [mixed] } as unknown as Payload;
+      await service.upsertMember(payload);
+      expect(balance()).toBe(180000);
+    });
+
+    it('warns and leaves the charge uncounted when there is no account for the email', async () => {
+      const supporter = await service.upsertMember(charged());
+      expect(credits.docs).toHaveLength(0);
+      expect(supporter.lastCreditedChargeDate).toBeUndefined();
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('pu1'));
+      expect(String(warn.mock.calls[0][0])).not.toContain('@');
+    });
+
+    it('adds nothing when no cap is configured', async () => {
+      delete process.env['PATREON_TOKEN_BALANCE_CAP'];
+      account(0);
+      await service.upsertMember(charged());
+      expect(balance()).toBe(0);
+    });
+
+    it('does not take a missing payment total for zero', async () => {
+      account(0);
+      await service.upsertMember(charged({ lifetime_support_cents: undefined }));
+      expect(balance()).toBe(180000);
+    });
+
+    it.each([
+      ['a free trial', { is_free_trial: true }],
+      ['a gifted membership', { is_gifted: true }],
+      ['a member who has paid nothing', { lifetime_support_cents: 0 }],
+      ['a charge without a date', { last_charge_date: null }],
+      ['a charge with an unreadable date', { last_charge_date: 'soon' }],
+      ['a declined charge', { last_charge_status: 'Declined' }],
+      ['a former patron', { patron_status: 'former_patron' }],
+      ['a free member', { patron_status: null, last_charge_status: null, last_charge_date: null }],
+    ])('adds nothing for %s', async (_name, extra) => {
+      account(0);
+      await service.upsertMember(charged(extra));
+      expect(balance()).toBe(0);
+      expect(supporters.docs[0]['lastCreditedChargeDate']).toBeUndefined();
     });
   });
 
   describe('deletePledge', () => {
     it('marks the supporter lapsed with the date of the last charge', async () => {
       await service.deletePledge(member({ pledge_amount_cents: 500, lifetime_support_cents: 1500, last_charge_date: '2026-02-01T00:00:00Z' }));
-      expect(supporterSave).toHaveBeenCalledTimes(1);
-      const saved = (supporterSave.mock.contexts[0] as { status: string; endDate: Date });
-      expect(saved.status).toBe('lapsed');
-      expect(saved.endDate).toEqual(new Date('2026-02-01T00:00:00Z'));
+      expect(supporters.docs).toHaveLength(1);
+      expect(supporters.docs[0]).toMatchObject({ status: 'lapsed', endDate: new Date('2026-02-01T00:00:00Z') });
     });
 
     it('needs the Patreon user\'s email', async () => {
@@ -194,11 +284,17 @@ describe('AppService', () => {
     it('creates a supporter that does not exist yet', async () => {
       const s = await service.upsertSupporter({ id: 'pu1', email: 'a@b.c', status: 'member' });
       expect(s.email).toBe('a@b.c');
-      expect(supporterSave).toHaveBeenCalledTimes(1);
+      expect(supporters.docs).toHaveLength(1);
+    });
+
+    it('finds the supporter by Patreon id when the email has changed, and stores the email in lower case', async () => {
+      supporters.add({ id: 'pu1', email: 'Old@b.c', status: 'member', amountCents: 100 });
+      const s = await service.upsertSupporter({ id: 'pu1', email: 'New@b.c', status: 'member' });
+      expect(s).toMatchObject({ email: 'new@b.c', amountCents: 100 });
     });
 
     it('updates the supporter with the same email, and a null removes a field', async () => {
-      supporters.push({ id: 'pu1', email: 'a@b.c', status: 'member', tiers: '[1]', amountCents: 100 });
+      supporters.add({ id: 'pu1', email: 'a@b.c', status: 'member', tiers: '[1]', amountCents: 100 });
       const s = await service.upsertSupporter({ email: 'a@b.c', status: 'lapsed', tiers: null as never });
       expect(s.status).toBe('lapsed');
       expect(s.amountCents).toBe(100);

@@ -1,4 +1,5 @@
-import { Logger } from '@nestjs/common';
+import { Logger, ServiceUnavailableException } from '@nestjs/common';
+import { Error as MongooseError, mongo } from 'mongoose';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -90,6 +91,21 @@ describe('AppController patreon webhook', () => {
     service.upsertMember.mockRejectedValue(new Error('bad payload'));
     await expect(call(signed('members:create'))).resolves.toBeUndefined();
     expect(error).toHaveBeenCalledWith(expect.objectContaining({ message: 'bad payload' }));
+  });
+
+  it.each([
+    ['the database refuses the operation', new mongo.MongoServerError({ message: 'Request rate is large', code: 16500 })],
+    ['the database cannot be reached', new mongo.MongoNetworkError('connection closed')],
+    ['Mongoose gives up waiting', new MongooseError('Operation `users.findOne()` buffering timed out after 10000ms')],
+  ])('fails the request when %s, so that Patreon retries', async (_name, failure) => {
+    service.upsertMember.mockRejectedValue(failure);
+    await expect(call(signed('members:update'))).rejects.toThrow(ServiceUnavailableException);
+    expect(error).toHaveBeenCalledWith(failure);
+  });
+
+  it('answers normally when the payload does not fit the schema, which a retry would not change', async () => {
+    service.upsertMember.mockRejectedValue(new MongooseError.ValidationError());
+    await expect(call(signed('members:update'))).resolves.toBeUndefined();
   });
 
   describe('the signature check', () => {

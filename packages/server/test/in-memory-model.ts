@@ -36,7 +36,7 @@ export function matches(doc: Doc, filter: Filter = {}): boolean {
 
 /**
  * Backs a real Mongoose model with an array, so a service can be tested against its real schema without a
- * database: find / findOne / updateMany / deleteMany on the model, save / deleteOne on its documents.
+ * database: find / findOne / updateOne / updateMany / deleteMany on the model, save / deleteOne on its documents.
  * `docs` holds plain objects; queries return fresh documents, so changes only stick when they are saved.
  *
  * This is a test double, not Mongo. Know what it does not do before relying on it:
@@ -46,6 +46,7 @@ export function matches(doc: Doc, filter: Filter = {}): boolean {
  * - An array filter VALUE (`{ roomId: [a, b] }`) matches by membership. Real Mongo reads that as array equality.
  *   It is kept because SessionService passes its room ids that way; do not copy the pattern.
  * - `find().select()` does nothing, so a spec cannot see projections (SessionService.findUserRooms uses one).
+ * - `updateOne` supports `$set` of top-level fields only.
  * - `updateMany` supports top-level field assignment and `$pull` only.
  * - `findOne` sorts by a single key; `find().sort()` accepts a key spec or a list of [key, direction] pairs.
  * - It spies on the model in the constructor, so it only works inside Jest (call `restore()` in afterEach).
@@ -72,6 +73,11 @@ export class InMemoryCollection {
           then: (resolve: (v: unknown) => unknown, reject?: (e: unknown) => unknown) => Promise.resolve(found.map(hydrate)).then(resolve, reject),
         };
         return query;
+      }) as never),
+      jest.spyOn(Model, 'updateOne').mockImplementation(((filter: Filter, update: { $set: Doc }) => {
+        const hit = self.docs.find((d) => matches(d, filter));
+        if (hit) Object.assign(hit, update.$set);
+        return Promise.resolve({ matchedCount: hit ? 1 : 0, modifiedCount: hit ? 1 : 0 });
       }) as never),
       jest.spyOn(Model, 'updateMany').mockImplementation(((filter: Filter, update: Record<string, unknown>) => {
         const hits = self.docs.filter((d) => matches(d, filter));
