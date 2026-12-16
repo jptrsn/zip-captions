@@ -1,3 +1,10 @@
+// The outcome of the member's latest charge. All optional: which of them an event carries is up to Patreon
+export interface PatreonChargeAttributes {
+  last_charge_date?: string | null;
+  last_charge_status?: string | null; // 'Paid', 'Declined', ...
+  patron_status?: string | null; // 'active_patron', 'declined_patron', 'former_patron', or null for a free member
+}
+
 export interface PatreonMembersCreateWebhookPayload extends PatreonWebhookData {
   attributes: {
     campaign_lifetime_support_cents: number;
@@ -38,8 +45,9 @@ export interface PatreonMembersUpdateWebhookPayload extends PatreonWebhookData {
 }
 
 export interface PatreonPledgeCreateWebhookPayload extends PatreonWebhookData {
-  attributes: {
-    amount_cents: number; // 250,
+  attributes: PatreonChargeAttributes & {
+    amount_cents?: number; // 250, API v1 only
+    will_pay_amount_cents?: number; // API v2
     created_at: string; // "2015-05-18T23:50:42+00:00",
     declined_since: string; // string | null;
     patron_pays_fees: boolean; //false,
@@ -61,7 +69,8 @@ export interface PatreonPledgeUpdateWebhookPayload extends PatreonWebhookData {
     last_charge_status: string; // 'Paid',
     lifetime_support_cents: number;
     patron_status: string; // 'active_patron',
-    pledge_amount_cents: number;
+    pledge_amount_cents?: number; // API v1 only
+    will_pay_amount_cents?: number; // API v2
     pledge_relationship_start: string; // '2014-03-14T00:00:00.000+00:00'
   }
 }

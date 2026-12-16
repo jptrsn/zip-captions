@@ -28,6 +28,7 @@ export class AppController {
       if (!this._verifySignature(req.rawBody, secret, signature)) {
         throw new ForbiddenException();
       }
+      this.logger.log(`Patreon webhook received: ${event}`);
 
       if (body.data?.included?.length) {
         const tier = body.data.included.find((incl) => incl.type === 'tier');
