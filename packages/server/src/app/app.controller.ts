@@ -1,4 +1,5 @@
-import { BadRequestException, Body, Controller, ForbiddenException, Headers, HttpCode, Logger, Post, RawBodyRequest, Req } from '@nestjs/common';
+import { BadRequestException, Body, Controller, ForbiddenException, Headers, HttpCode, Logger, Post, RawBodyRequest, Req, ServiceUnavailableException } from '@nestjs/common';
+import { Error as MongooseError, mongo } from 'mongoose';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { AppService } from './app.service';
 
@@ -28,6 +29,7 @@ export class AppController {
       if (!this._verifySignature(req.rawBody, secret, signature)) {
         throw new ForbiddenException();
       }
+      this.logger.log(`Patreon webhook received: ${event}`);
 
       if (body.data?.included?.length) {
         const tier = body.data.included.find((incl) => incl.type === 'tier');
@@ -58,9 +60,20 @@ export class AppController {
           break;
       }
     } catch(e) {
-      // Log the error, but do not fail the request, as the webhook will retry if not successful
       console.error(e);
+      // Patreon retries a failed request, and pauses the webhook after repeated failures. So fail only when a retry
+      // can succeed, and answer normally for a payload that would be refused every time
+      if (this._isDatabaseFailure(e)) {
+        throw new ServiceUnavailableException();
+      }
     }
+  }
+
+  private _isDatabaseFailure(e: unknown): boolean {
+    if (e instanceof MongooseError.ValidationError || e instanceof MongooseError.CastError) {
+      return false;
+    }
+    return e instanceof mongo.MongoError || e instanceof MongooseError;
   }
 
   private _verifySignature(body: Buffer, secret: string, signature: string): boolean {
