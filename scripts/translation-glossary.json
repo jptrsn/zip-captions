@@ -1,5 +1,8 @@
 {
   "_comment": "Terms the translation script must use verbatim, per language. Seeded from strings already in the locale files before the script used a language model. Add a language here when a term comes out wrong.",
+  "shortcuts": {
+    "uk": "гарячі клавіші"
+  },
   "captions": {
     "fr": "sous-titres",
     "es": "subtítulos",

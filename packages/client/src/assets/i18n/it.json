@@ -333,6 +333,7 @@
   "SETTINGS": {
     "TABS": {
       "appearance": "Guarda e senti",
+      "shortcuts": "Scorciatoie",
       "sync": "Sincronizza",
       "sharing": "Condivisione",
       "obs": "Studio OBS",
@@ -565,7 +566,8 @@
     "acceptAll": "Accetta tutto",
     "accepted": "accettato",
     "reject": "Rifiuto",
-    "viewPolicy": "Vedi Politica"
+    "viewPolicy": "Vedi Politica",
+    "pause": "Pausa"
   },
   "LABELS": {
     "menu": "Menu",
@@ -610,7 +612,9 @@
     "spokenLanguage": "Lingua parlata",
     "uiLanguage": "Lingua dell'interfaccia",
     "sameAsSpoken": "Stessa lingua parlata",
-    "lang": "Language"
+    "lang": "Language",
+    "pause": "Pausa",
+    "clearScreen": "Pulisci schermo"
   },
   "HINTS": {
     "pipActive": "I sottotitoli sono visualizzati in Picture-in-Picture",
@@ -755,5 +759,40 @@
     "notFollowing": "Unisciti a noi su Patreon gratuitamente per ricevere gli ultimi aggiornamenti o impegnarti a contribuire a portare l'accessibilità a tutti gratuitamente.",
     "notLoggedIn": "Accedi di seguito per abilitare un'esperienza migliore con i sottotitoli zip",
     "visit": "Vieni a trovarci su Patreon"
+  },
+  "SHORTCUTS": {
+    "title": "Scorciatoie da tastiera",
+    "enableTitle": "Attiva scorciatoie da tastiera",
+    "enableDescription": "Controlla le funzioni dei sottotitoli e pulisci lo schermo con le scorciatoie da tastiera",
+    "listTitle": "Scorciatoie attive",
+    "listDescription": "Fai clic su un pulsante di scorciatoia per assegnare un nuovo tasto",
+    "resetDefaults": "Ripristina predefiniti",
+    "pressKey": "Premi un tasto...",
+    "invalidKey": "Impossibile usare tasti riservati o predefiniti del browser",
+    "duplicateKey": "Tasto scambiato con un'azione in conflitto",
+    "protectionNoticeTitle": "Protezione predefinita del browser",
+    "protectionNotice": "Per garantire il normale funzionamento del browser, le scorciatoie standard del browser (come zoom, navigazione, stampa e tasti funzione) sono protette e non possono essere sovrascritte. Le scorciatoie da tastiera si attivano solo durante la sottotitolazione o la visualizzazione, mai mentre si digita in un campo di testo.",
+    "togglePause": "Pausa / Riprendi",
+    "togglePauseDesc": "Attiva o disattiva la pausa e la ripresa del riconoscimento vocale",
+    "clearScreen": "Pulisci schermo",
+    "clearScreenDesc": "Cancella immediatamente tutti i sottotitoli live e riconosciuti visualizzati",
+    "increaseTextSize": "Aumenta dimensione del testo",
+    "increaseTextSizeDesc": "Aumenta la dimensione del font dei sottotitoli",
+    "decreaseTextSize": "Riduci dimensione del testo",
+    "decreaseTextSizeDesc": "Riduci dimensione font dei sottotitoli",
+    "increaseLineHeight": "Aumenta l'interlinea",
+    "increaseLineHeightDesc": "Aumenta la spaziatura tra le righe dei sottotitoli",
+    "decreaseLineHeight": "Riduci spaziatura delle righe",
+    "decreaseLineHeightDesc": "Riduci la spaziatura tra le righe dei sottotitoli",
+    "increaseHistory": "Aumenta righe a schermo",
+    "increaseHistoryDesc": "Mostra più righe di sottotitoli passati sullo schermo",
+    "decreaseHistory": "Riduci righe a schermo",
+    "decreaseHistoryDesc": "Mostra meno righe di sottotitoli precedenti sullo schermo",
+    "toggleFlow": "Attiva/disattiva flusso del testo",
+    "toggleFlowDesc": "Passa dal flusso di sottotitoli dal basso verso l'alto a dall'alto verso il basso",
+    "toggleFullscreen": "Attiva/disattiva schermo intero",
+    "toggleFullscreenDesc": "Entra o esci dalla visualizzazione a schermo intero",
+    "togglePip": "Attiva/disattiva Picture-in-Picture",
+    "togglePipDesc": "Mostra i sottotitoli in una finestra flottante Picture-in-Picture"
   }
 }

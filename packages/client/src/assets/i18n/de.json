@@ -333,6 +333,7 @@
   "SETTINGS": {
     "TABS": {
       "appearance": "Sehen und fühlen",
+      "shortcuts": "Tastenkürzel",
       "sync": "Synchronisieren",
       "sharing": "Teilen",
       "obs": "OBS Studio",
@@ -565,7 +566,8 @@
     "edit": "Bearbeiten",
     "delete": "Löschen",
     "saveCurrent": "Aktuell speichern",
-    "applySaved": "Gespeichert anwenden"
+    "applySaved": "Gespeichert anwenden",
+    "pause": "Pause"
   },
   "LABELS": {
     "menu": "Menü",
@@ -610,7 +612,9 @@
     "provider": "Anbieter",
     "spokenLanguage": "Gesprochene Sprache",
     "uiLanguage": "Sprache der Benutzeroberfläche",
-    "sameAsSpoken": "Wie in der gesprochenen Sprache"
+    "sameAsSpoken": "Wie in der gesprochenen Sprache",
+    "pause": "Pause",
+    "clearScreen": "Bildschirm löschen"
   },
   "HINTS": {
     "pipActive": "Untertitel werden im Bild-in-Bild-Fenster angezeigt",
@@ -755,5 +759,40 @@
     "notFollowing": "Treten Sie uns kostenlos auf Patreon bei, um die neuesten Updates zu erhalten, oder unterstützen Sie uns dabei, den Zugang für alle kostenlos zu ermöglichen.",
     "notLoggedIn": "Melden Sie sich unten an, um ein besseres Erlebnis mit Zip Captions zu ermöglichen",
     "visit": "Besuchen Sie uns auf Patreon"
+  },
+  "SHORTCUTS": {
+    "title": "Tastenkombinationen",
+    "enableTitle": "Tastenkombinationen aktivieren",
+    "enableDescription": "Steuerung von Untertitelfunktionen und Bildschirmlöschung mit Tastenkombinationen",
+    "listTitle": "Aktive Shortcuts",
+    "listDescription": "Klicken Sie auf eine beliebige Tastenkombination-Schaltfläche, um eine neue Taste zuzuweisen",
+    "resetDefaults": "Auf Standard zurücksetzen",
+    "pressKey": "Drücken Sie eine Taste...",
+    "invalidKey": "Reservierte Tasten oder Standardeinstellungen des Browsers können nicht verwendet werden",
+    "duplicateKey": "Taste mit konkurrierender Aktion getauscht",
+    "protectionNoticeTitle": "Standardschutz des Browsers",
+    "protectionNotice": "Damit Ihr Browser weiterhin normal funktioniert, sind Standard-Browsertastenkürzel (wie Browser-Zoom, Navigation, Drucken und Funktionstasten) geschützt und können nicht überschrieben werden. Tastenkombinationen werden nur beim Untertiteln oder Anzeigen aktiviert, niemals jedoch während der Eingabe in ein Textfeld.",
+    "togglePause": "Pause / Fortsetzen",
+    "togglePauseDesc": "Spracherkennung pausieren und fortsetzen",
+    "clearScreen": "Bildschirm leeren",
+    "clearScreenDesc": "Alle angezeigten Live- und erkannten Untertitel sofort löschen",
+    "increaseTextSize": "Textgröße erhöhen",
+    "increaseTextSizeDesc": "Schriftgröße der Untertitel vergrößern",
+    "decreaseTextSize": "Textgröße verringern",
+    "decreaseTextSizeDesc": "Schriftgröße der Untertitel verringern",
+    "increaseLineHeight": "Zeilenabstand vergrößern",
+    "increaseLineHeightDesc": "Zeilenabstand der Untertitel vergrößern",
+    "decreaseLineHeight": "Zeilenabstand verringern",
+    "decreaseLineHeightDesc": "Zeilenabstand der Untertitel verringern",
+    "increaseHistory": "Anzahl der Zeilen im Bild erhöhen",
+    "increaseHistoryDesc": "Mehr vergangene Untertitelzeilen auf dem Bildschirm anzeigen",
+    "decreaseHistory": "Bildschirmzeilen verringern",
+    "decreaseHistoryDesc": "Weniger vergangene Untertitelzeilen auf dem Bildschirm anzeigen",
+    "toggleFlow": "Textfluss umschalten",
+    "toggleFlowDesc": "Untertitel-Fluss von unten nach oben und von oben nach unten umschalten",
+    "toggleFullscreen": "Vollbild umschalten",
+    "toggleFullscreenDesc": "Vollbildanzeige starten oder beenden",
+    "togglePip": "Bild-in-Bild umschalten",
+    "togglePipDesc": "Untertitel in einem schwebenden Picture-in-Picture-Fenster öffnen"
   }
 }

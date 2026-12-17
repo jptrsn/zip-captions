@@ -62,6 +62,11 @@ export class Supporter {
   endDate?: Date; // Date they left the campaign
 
   @Prop({
+    type: Date
+  })
+  lastCreditedChargeDate?: Date; // Date of the latest charge that credit was given for
+
+  @Prop({
     type: Date,
     required: true,
     default: Date.now

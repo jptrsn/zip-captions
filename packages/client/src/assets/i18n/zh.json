@@ -333,6 +333,7 @@
   "SETTINGS": {
     "TABS": {
       "appearance": "看和感受",
+      "shortcuts": "快捷键",
       "sync": "同步",
       "sharing": "分享",
       "obs": "OBS 工作室",
@@ -565,7 +566,8 @@
     "edit": "编辑",
     "delete": "删除",
     "saveCurrent": "保存现状",
-    "applySaved": "應用節約"
+    "applySaved": "應用節約",
+    "pause": "暂停"
   },
   "LABELS": {
     "menu": "菜单",
@@ -610,7 +612,9 @@
     "documentPipExit": "外出图片在图片中",
     "spokenLanguage": "口语",
     "uiLanguage": "界面语言",
-    "sameAsSpoken": "与语音语言相同"
+    "sameAsSpoken": "与语音语言相同",
+    "pause": "暂停",
+    "clearScreen": "清除屏幕"
   },
   "HINTS": {
     "beginSpeaking": "开始说话......",
@@ -755,5 +759,40 @@
     "notFollowing": "加入我们在 Patreon 免费获得最新的更新,或承诺有助于为所有人免费提供可用性。",
     "notLoggedIn": "下面登录,以便更好地体验Zip Captions",
     "visit": "在 Patreon 上访问我们"
+  },
+  "SHORTCUTS": {
+    "title": "键盘快捷键",
+    "enableTitle": "启用键盘快捷键",
+    "enableDescription": "使用键盘快捷键控制字幕功能并清屏",
+    "listTitle": "当前快捷键",
+    "listDescription": "点击任意快捷键按钮以分配新按键",
+    "resetDefaults": "恢复默认值",
+    "pressKey": "请按一个按键…",
+    "invalidKey": "不能使用保留键或浏览器默认键",
+    "duplicateKey": "按键已与冲突的操作交换",
+    "protectionNoticeTitle": "浏览器默认保护",
+    "protectionNotice": "为确保您的浏览器继续正常运行，标准浏览器快捷键（如浏览器缩放、导航、打印和 F 键）受到保护，无法被覆盖。键盘快捷键仅在字幕或查看时激活，在文本字段中输入时绝不会激活。",
+    "togglePause": "暂停 / 恢复",
+    "togglePauseDesc": "切换语音识别的暂停与恢复",
+    "clearScreen": "清屏",
+    "clearScreenDesc": "立即清除所有已显示的实时字幕和识别字幕",
+    "increaseTextSize": "增大文字大小",
+    "increaseTextSizeDesc": "调大字幕字体",
+    "decreaseTextSize": "减小文字大小",
+    "decreaseTextSizeDesc": "调小字幕字体",
+    "increaseLineHeight": "增大行间距",
+    "increaseLineHeightDesc": "增加字幕行间距",
+    "decreaseLineHeight": "减小行间距",
+    "decreaseLineHeightDesc": "减小字幕行间距",
+    "increaseHistory": "增加屏幕上的行数",
+    "increaseHistoryDesc": "在屏幕上显示更多历史字幕行",
+    "decreaseHistory": "减少屏幕显示行数",
+    "decreaseHistoryDesc": "在屏幕上显示更少的历史字幕行",
+    "toggleFlow": "切换文字流",
+    "toggleFlowDesc": "在自下而上和自上而下的字幕排列之间切换",
+    "toggleFullscreen": "切换全屏",
+    "toggleFullscreenDesc": "进入或退出全屏显示",
+    "togglePip": "切换画中画",
+    "togglePipDesc": "将字幕弹出至 Picture-in-Picture 浮动窗口"
   }
 }

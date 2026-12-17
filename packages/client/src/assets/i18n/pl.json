@@ -333,6 +333,7 @@
   "SETTINGS": {
     "TABS": {
       "appearance": "Spójrz i poczuj",
+      "shortcuts": "Skróty",
       "sync": "Synchronizacja",
       "sharing": "Dzielenie się",
       "obs": "Studio OBS",
@@ -565,7 +566,8 @@
     "edit": "Edytować",
     "delete": "Usuwać",
     "saveCurrent": "Zapisz bieżący",
-    "applySaved": "Zastosuj zapisane"
+    "applySaved": "Zastosuj zapisane",
+    "pause": "Pauza"
   },
   "LABELS": {
     "menu": "Menu",
@@ -610,7 +612,9 @@
     "documentPipExit": "Zdjęcie wyjścia w obrazie",
     "spokenLanguage": "Język mówiony",
     "uiLanguage": "Język interfejsu",
-    "sameAsSpoken": "Taki sam jak język mówiony"
+    "sameAsSpoken": "Taki sam jak język mówiony",
+    "pause": "Pauza",
+    "clearScreen": "Wyczyść ekran"
   },
   "HINTS": {
     "beginSpeaking": "Zacznij mówić ...",
@@ -755,5 +759,40 @@
     "notFollowing": "Dołącz do nas na Patreonie za darmo, aby otrzymywać najnowsze aktualizacje, lub złóż zobowiązanie, że pomożesz zapewnić każdemu bezpłatny dostęp.",
     "notLoggedIn": "Zaloguj się poniżej, aby móc lepiej korzystać z podpisów Zip",
     "visit": "Odwiedź nas na Patreonie"
+  },
+  "SHORTCUTS": {
+    "title": "Skróty klawiszowe",
+    "enableTitle": "Włącz skróty klawiszowe",
+    "enableDescription": "Kontroluj funkcje napisów i wyczyść ekran za pomocą skrótów klawiszowych",
+    "listTitle": "Aktywne skróty",
+    "listDescription": "Kliknij dowolny przycisk skrótu, aby przypisać nowy klawisz",
+    "resetDefaults": "Przywróć ustawienia domyślne",
+    "pressKey": "Naciśnij klawisz...",
+    "invalidKey": "Zarezerwowane lub domyślne klawisze przeglądarki nie mogą być użyte",
+    "duplicateKey": "Klawisz zamieniony z działaniem w konflikcie",
+    "protectionNoticeTitle": "Domyślna ochrona przeglądarki",
+    "protectionNotice": "Aby zapewnić prawidłowe działanie przeglądarki, standardowe skróty klawiszowe przeglądarki (takie jak powiększanie strony, nawigacja, drukowanie i klawisze F1–F12) są chronione i nie mogą zostać nadpisane. Skróty klawiszowe aktywują się tylko podczas napisów lub oglądania, a nigdy podczas pisania w polu tekstowym.",
+    "togglePause": "Wstrzymaj / Wznów",
+    "togglePauseDesc": "Przełącz wstrzymywanie i wznawianie rozpoznawania mowy",
+    "clearScreen": "Wyczyść ekran",
+    "clearScreenDesc": "Natychmiast wyczyść wszystkie wyświetlane napisy na żywo i rozpoznane",
+    "increaseTextSize": "Zwiększ rozmiar tekstu",
+    "increaseTextSizeDesc": "Powiększ czcionkę napisów",
+    "decreaseTextSize": "Zmniejsz rozmiar tekstu",
+    "decreaseTextSizeDesc": "Pomniejsz czcionkę napisów",
+    "increaseLineHeight": "Zwiększ odstęp między liniami",
+    "increaseLineHeightDesc": "Zwiększ odstęp między liniami napisów",
+    "decreaseLineHeight": "Zmniejsz odstęp między liniami",
+    "decreaseLineHeightDesc": "Zmniejsz odstęp między liniami napisów",
+    "increaseHistory": "Zwiększ liczbę linii na ekranie",
+    "increaseHistoryDesc": "Pokaż więcej poprzednich linii napisów na ekranie",
+    "decreaseHistory": "Zmniejsz liczbę linii na ekranie",
+    "decreaseHistoryDesc": "Pokaż mniej wcześniejszych linii napisów na ekranie",
+    "toggleFlow": "Przełącz przepływ tekstu",
+    "toggleFlowDesc": "Przełączaj między przepływem napisów od dołu do góry i od góry do dołu",
+    "toggleFullscreen": "Przełącz pełny ekran",
+    "toggleFullscreenDesc": "Wejdź lub wyjdź z pełnego ekranu",
+    "togglePip": "Przełącz Picture-in-Picture",
+    "togglePipDesc": "Przenieś napisy do pływającego okna Picture-in-Picture"
   }
 }

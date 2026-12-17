@@ -5,6 +5,7 @@ import { firstValueFrom } from "rxjs";
 import { Expenditure } from "../../user/models/expenditure.model";
 import { Model } from "mongoose";
 import { User } from "../../user/models/user.model";
+import { changeCreditBalance } from "../../user/credit-balance";
 
 @Injectable()
 export class AzureSttService {
@@ -69,10 +70,11 @@ export class AzureSttService {
 		const cost = this._calculateSpend(spend.durationMs);
 		spend.creditsUsed = cost;
 		await spend.save();
-		const curr = user.creditBalance || 0;
-		user.creditBalance = Math.max(0, curr - cost);
-		await user.save();
-		return { userId: user.id, creditBalance: user.creditBalance };
+		const balance = await changeCreditBalance(this.userModel, user.id, (current) => Math.max(0, current - cost));
+		if (!balance) {
+			throw new Error("User not found")
+		}
+		return { userId: user.id, creditBalance: balance.after };
 	}
 
   private _calculateSpend(ms: number): number {
