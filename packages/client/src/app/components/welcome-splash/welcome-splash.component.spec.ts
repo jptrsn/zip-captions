@@ -37,7 +37,7 @@ describe('WelcomeSplashComponent', () => {
     expect(loginButton()).toBeNull();
   });
 
-  it('shows the supporter status and the two welcome paragraphs either way', () => {
+  it('shows the supporter status, welcome heading, and welcome paragraph either way', () => {
     create(true);
     expect(fixture.nativeElement.querySelector('app-supporter-render')).toBeTruthy();
     expect(fixture.nativeElement.querySelectorAll('h1').length).toBe(1);

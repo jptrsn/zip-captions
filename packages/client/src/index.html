@@ -109,8 +109,8 @@
             },
             "featureList": [
               "Free, ad-free real-time browser live captioning and speech-to-text with no account required",
-              "Privacy-first architecture with zero third-party analytics, tracking, or personal data collection",
-              "Locally encrypted transcript recording (IndexedDB with per-account symmetric encryption), inline editing, profanity masking, and export to TXT, SRT, and VTT",
+              "Privacy-first architecture with zero third-party analytics or tracking, and no account or personal data required for core live captioning",
+              "Locally encrypted transcript recording (per-user IndexedDB encrypted with a per-browser local key via dexie-encrypted), inline editing, profanity masking, and export to TXT, SRT, and VTT",
               "On-device live translation via Chrome Translator API (no text sent to translation servers), with split bilingual (stacked or side-by-side), translated-only, and original-only layouts",
               "Peer-to-peer WebRTC live caption broadcasting with static or randomized room IDs, optional join codes, and broadcaster-to-viewer translation so phones can read translations",
               "Native OBS Studio WebSocket integration (CEA-608 stream captions) working simultaneously with live captioning and broadcasting",
@@ -160,7 +160,7 @@
                 "name": "Can Zip Captions save and export transcripts?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. When signed in and transcription is enabled, Zip Captions records captions locally in your browser using per-account symmetric encryption (dexie-encrypted IndexedDB). You can review, edit, mask profanity, and export transcripts as .txt, .srt, or .vtt subtitle files."
+                  "text": "Yes. When signed in and transcription is enabled, Zip Captions records captions locally in your browser in a per-user IndexedDB database encrypted with a per-browser local key (dexie-encrypted). You can review, edit, mask profanity, and export transcripts as .txt, .srt, or .vtt subtitle files."
                 }
               },
               {
