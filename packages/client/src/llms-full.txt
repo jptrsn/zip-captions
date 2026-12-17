@@ -1,0 +1,99 @@
+# Zip Captions — Complete Technical & Feature Dossier
+
+> Zip Captions (`https://zipcaptions.app`) is a free, open-source (GPL-3.0), ad-free, privacy-first live captioning and speech-to-text web application operated by Zip Solutions (`https://www.zipsolutions.org/`).
+
+## 1. Mission & Core Principles
+
+Zip Captions was created by educators and software developers to ensure live accessibility tools are freely available without paywalls, advertisements, or invasive tracking. Its guiding engineering principles are:
+
+1. **Zero Tracking & No Personal Data Harvesting**: The application does not include third-party analytics, advertising SDKs, or behavioral trackers.
+2. **Accessibility First**: Designed for Deaf and hard-of-hearing individuals, classrooms, faith communities, conferences, live streamers, and anyone needing real-time text from spoken audio.
+3. **Free Core Experience**: Live captioning, display customization, peer broadcasting, OBS Studio closed captions, Document Picture-in-Picture, and on-device translation require no subscription or payment. Community support is accepted via Patreon (`https://patreon.com/zipcaptions`).
+4. **Client-Side First**: Speech rendering, UI customization, encrypted transcript storage, and live translation run in the user's browser wherever possible.
+
+---
+
+## 2. Privacy-First Architecture (Exact Boundaries)
+
+Zip Captions separates its data flows clearly and transparently:
+
+- **Application & UI**: Zero third-party analytics or ad trackers. Essential cookies/local storage are used only for user preferences (theme, font, language, layout) and optional session authentication.
+- **Encrypted Local Transcripts**: When signed in with transcription enabled, transcripts are stored strictly locally in the browser's IndexedDB using per-account symmetric encryption (`dexie-encrypted`). Transcripts are not uploaded to Zip Captions servers; deleting an account purges its encryption keys.
+- **On-Device Live Translation**: Uses the browser's built-in Chrome Translator API (`Translator`). Translation models run locally on the user's device, so no external translation service receives caption text. (Captions shared by the user to broadcast viewers or OBS Studio go only to those user-chosen destinations.)
+- **Peer-to-Peer Caption Broadcasting**: Uses WebRTC (`PeerJS`) to stream captions directly between the broadcaster and connected viewers. Room access can be protected with a join code, and users receive an explicit privacy notice regarding peer IP visibility before enabling peer connections.
+- **Speech Recognition Engines (User Choice)**:
+  - *Browser Web Speech API (Default, Always Free)*: Sends audio directly from the browser to the user's browser speech provider (e.g., Chrome or Safari speech services).
+  - *Microsoft Azure Cognitive Services (Optional)*: Streams audio from the browser to Microsoft's speech API over a secure WebSocket for users with token balance (Patreon supporters receive monthly free tokens automatically).
+
+---
+
+## 3. Unique Features in Detail
+
+### Real-Time Live Captioning
+- Instant start from the browser microphone without signing in or installing software.
+- Works in modern desktop and mobile browsers (Chrome, Edge, and Safari recommended).
+- Automatic recognition pause/resume controls and Screen Wake Lock (`navigator.wakeLock`) to keep displays awake during sessions.
+
+### Locally Encrypted Transcripts & Export (`.txt`, `.srt`, `.vtt`)
+- Records finalized caption segments with start/end timestamps into encrypted IndexedDB (`dexie-encrypted`).
+- Customizable automatic transcript title patterns and optional profanity masking.
+- Built-in transcript viewer and editor to update titles, descriptions, or individual caption segments.
+- One-click download in plain text (`.txt`) and standard timed subtitle formats (`.srt` and `.vtt`).
+- Note: Transcripts store the original spoken text.
+
+### On-Device Live Translation & Bilingual Layouts
+- Powered by the browser's built-in Translator API (supported on desktop Chrome 138+ and Edge 148+).
+- Supports 17 translation target languages: French, English, Spanish, German, Italian, Portuguese, Ukrainian, Arabic, Chinese, Japanese, Korean, Hindi, Vietnamese, Russian, Dutch, Polish, and Turkish.
+- Pre-download language pair models in `Settings > Translation` with live status indicators and one-click spoken/target language swap.
+- Three display layouts:
+  - **Split (Bilingual)**: Original and translated captions in two panes, configurable as **Stacked** or **Side by Side**, with pane-swap support.
+  - **Translated Only**: Shows only the translated captions on screen.
+  - **Original Only**: Shows only the original captions locally while still sending translations to broadcast viewers.
+
+### Peer-to-Peer WebRTC Caption Broadcasting
+- Broadcast live captions from a desktop session so viewers can read along in real time on their own phones, tablets, or laptops at `https://zipcaptions.app/stream`.
+- Supports anonymous randomized sessions as well as signed-in **static broadcast IDs** (same persistent room link for every class, service, or event) and optional **join codes**.
+- **Broadcaster-to-Viewer Translation**: When a broadcaster enables translation, viewers receive both original and translated captions—allowing viewers on mobile phones or unsupported browsers to read the live translation. Viewers on supported desktop browsers can also translate locally into a different language.
+
+### Native OBS Studio WebSocket Integration
+- Connects directly to OBS Studio (`obs-websocket-js`) via IP, port, and optional password.
+- Sends **CEA-608** closed captions (`SendStreamCaption`) directly into livestreams simultaneously with on-screen display and peer broadcasting.
+- Under `Settings > OBS Studio`, streamers choose whether OBS receives **original** or **translated** captions (with automatic fallback and clear notice for scripts unsupported by CEA-608 such as Arabic, Chinese, Japanese, Korean, Hindi, Russian, and Ukrainian).
+
+### Document Picture-in-Picture (Floating Captions)
+- Pops live captions out into an always-on-top floating window using the browser's Document Picture-in-Picture API.
+- Ideal for keeping captions visible over presentation slides, video calls, code editors, or browser tabs.
+- When live translation is active, includes an in-window switch to toggle between original, translated, or split captions.
+
+### Multilingual Support & 70+ Dialects
+- **11 Interface Languages**: English, French, Spanish, German, Italian, Portuguese, Indonesian, Polish, Ukrainian, Arabic, and Simplified Mandarin. Interface language can follow the spoken language automatically or be set independently.
+- **70+ Regional Recognition Dialects**: Granular regional variants across Arabic, English, French, Spanish, German, Italian, Portuguese, Indonesian, Polish, Ukrainian, and Chinese (Mandarin, Jilu, Southwestern, Cantonese, Taiwanese).
+- **Bilingual Dialects (Azure Engine)**: Native bilingual recognition (including English alongside `fr-CA`, `es-US`, and regional Arabic dialects) renders whichever language is spoken in real time.
+
+### Accessibility-First Typography & Themes
+- **8 Accessible Fonts**: Atkinson Hyperlegible (default, designed for low-vision readers), Poppins, Lexend (designed for reading fluency), Raleway, Comic Neue, Noto Sans, Cousine, and Inconsolata.
+- **30+ Themes**: Including `Zip Dark`, `Zip Light`, high-contrast themes, and DaisyUI themes.
+- **Granular Readability Controls**: 13 text sizes (`XS` to `9XL`), 6 line-spacing presets, bottom-up or top-down text flow, configurable on-screen result history, and optional cross-device appearance sync when signed in.
+
+### Cross-Platform PWA & Integrations
+- Installable **Progressive Web App (PWA)** with desktop **Window Controls Overlay**, **Microsoft Edge Side Panel** support (`preferred_width: 420`), Android TWA on Google Play (`app.zipcaptions.twa`), Microsoft Store listing, and a companion Chrome Web Store extension.
+
+---
+
+## 4. Common Use Cases & Comparison Context
+
+- **WebCaptioner Alternative**: Provides a free, actively maintained, open-source browser experience with OBS WebSocket captions, floating Picture-in-Picture, encrypted local transcript export, on-device translation, and multi-device broadcasting.
+- **Classrooms & Lectures**: Educators broadcast live captions to students' phones/laptops using a static Room ID and export `.txt`/`.srt`/`.vtt` transcripts afterward.
+- **Faith Communities & Live Events**: Congregations and attendees view live or translated captions on personal mobile devices without installing specialized hardware.
+- **Streamers & Content Creators**: Streamers send CEA-608 closed captions to OBS Studio while monitoring captions in a floating Picture-in-Picture window.
+- **Deaf & Hard-of-Hearing Daily Accessibility**: Instant, ad-free, high-contrast Atkinson Hyperlegible captions with zero paywalls.
+
+---
+
+## 5. Frequently Asked Questions
+
+- **Is Zip Captions free?** Yes. Core live captioning, encrypted transcripts, broadcasting, OBS Studio integration, Picture-in-Picture, and on-device translation are free with no ads.
+- **Do I need an account?** No account is needed for live captioning, broadcasting/viewing, OBS integration, or on-device translation. Signing in (Google, Microsoft, or Patreon) enables locally encrypted transcript saving, static broadcast room IDs, and settings sync.
+- **What browsers are supported?** Chrome, Edge, and Safari are recommended. On-device live translation requires desktop Chrome 138+ or Edge 148+. Document Picture-in-Picture requires a Chromium desktop browser supporting Document PiP.
+- **Where is the source code?** `https://github.com/jptrsn/zip-captions` (licensed under GPL-3.0).
+- **Where can I get help or report issues?** Documentation at `https://help.zipcaptions.app`, community support on Discord (`https://discord.gg/Swe2JeHnPc`), or GitHub Issues (`https://github.com/jptrsn/zip-captions/issues`).

@@ -10,12 +10,13 @@ import { RecognitionActions } from './actions/recogntion.actions';
 import { setDefaultDialect } from './actions/settings.actions';
 import { AppComponent } from './app.component';
 import { AppActions } from './models/app.model';
-import { AppTheme, AvailableLanguages } from './modules/settings/models/settings.model';
+import { AppTheme } from './modules/settings/models/settings.model';
 import { windowControlsOverlaySelector } from './selectors/app.selector';
 import { selectUserLoggedIn } from './selectors/auth.selectors';
 import { selectTranscriptionEnabled, selectUiLanguage, themeSelector } from './selectors/settings.selector';
 import { selectUserBalance, selectUserId } from './selectors/user.selector';
 import { ObsCaptionFeedService } from './services/obs-connection/obs-caption-feed.service';
+import { SeoService } from './services/seo/seo.service';
 import { StorageService } from './services/storage.service';
 
 interface Scenario {
@@ -36,6 +37,7 @@ describe('AppComponent', () => {
   let translate: { reloadLang: jest.Mock; setDefaultLang: jest.Mock; use: jest.Mock };
   const swUpdate = { isEnabled: false };
   const storage = { get: jest.fn() };
+  const seo = { init: jest.fn() };
 
   const select = (s: Scenario) => {
     store.overrideSelector(themeSelector, AppTheme.ZipDark);
@@ -68,6 +70,7 @@ describe('AppComponent', () => {
         { provide: StorageService, useValue: storage },
         // Injected only so OBS captions are sent from any page
         { provide: ObsCaptionFeedService, useValue: {} },
+        { provide: SeoService, useValue: seo },
       ],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [AppComponent],
@@ -86,9 +89,10 @@ describe('AppComponent', () => {
       expect(dispatch).toHaveBeenCalledWith(AuthActions.validate());
     });
 
-    it('reloads the translations of every interface language', () => {
+    it('does not eagerly preload every interface language at startup and initializes SEO metadata', () => {
       create();
-      expect(translate.reloadLang.mock.calls.map(([l]) => l).sort()).toEqual([...AvailableLanguages].sort());
+      expect(translate.reloadLang).not.toHaveBeenCalled();
+      expect(seo.init).toHaveBeenCalled();
     });
   });
 

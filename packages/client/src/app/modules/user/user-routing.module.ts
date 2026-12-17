@@ -7,9 +7,42 @@ import { ViewTranscriptComponent } from './components/view-transcript/view-trans
 import { dbInitializedGuard } from '../../guards/db-initialized.guard';
 
 const routes: Routes = [
-  { path: '', component: UserHomeComponent, canActivate: [ userAuthGuard ], },
-  { path: 'transcripts', component: TranscriptsListComponent, canActivate: [ userAuthGuard ] },
-  { path: 'transcripts/:id', component: ViewTranscriptComponent, canActivate: [ userAuthGuard, dbInitializedGuard ] }  
+  {
+    path: '',
+    component: UserHomeComponent,
+    canActivate: [ userAuthGuard ],
+    data: {
+      seo: {
+        title: 'My Account — Zip Captions',
+        description: 'Manage your Zip Captions account and recognition engine preferences.',
+        robots: 'noindex, nofollow',
+      },
+    },
+  },
+  {
+    path: 'transcripts',
+    component: TranscriptsListComponent,
+    canActivate: [ userAuthGuard ],
+    data: {
+      seo: {
+        title: 'Saved Transcripts — Zip Captions',
+        description: 'View and export locally encrypted Zip Captions transcripts.',
+        robots: 'noindex, nofollow',
+      },
+    },
+  },
+  {
+    path: 'transcripts/:id',
+    component: ViewTranscriptComponent,
+    canActivate: [ userAuthGuard, dbInitializedGuard ],
+    data: {
+      seo: {
+        title: 'View Transcript — Zip Captions',
+        description: 'Edit and export your locally encrypted Zip Captions transcript.',
+        robots: 'noindex, nofollow',
+      },
+    },
+  }
 ];
 
 @NgModule({

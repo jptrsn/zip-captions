@@ -40,6 +40,7 @@ describe('WelcomeSplashComponent', () => {
   it('shows the supporter status and the two welcome paragraphs either way', () => {
     create(true);
     expect(fixture.nativeElement.querySelector('app-supporter-render')).toBeTruthy();
-    expect(fixture.nativeElement.querySelectorAll('p').length).toBe(2);
+    expect(fixture.nativeElement.querySelectorAll('h1').length).toBe(1);
+    expect(fixture.nativeElement.querySelectorAll('p').length).toBe(1);
   });
 });

@@ -1,6 +1,8 @@
 <div class="main flex basis-full flex-col flex-shrink-0 flex-grow-0">
   <app-header [ngClass]="{'header-min-height': windowControlsOverlay()}"></app-header>
-  <router-outlet></router-outlet>
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
   <app-footer></app-footer>
   <app-service-worker-update *ngIf="renderSwUpdateNotice()"></app-service-worker-update>
   <app-translation-reset-notice></app-translation-reset-notice>

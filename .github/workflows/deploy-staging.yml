@@ -162,6 +162,11 @@ jobs:
       - name: Build the client
         run: npm run build:client:staging
 
+      - name: Block search indexing on staging
+        run: |
+          cp packages/client/src/robots.staging.txt docs/robots.txt
+          cp packages/client/src/staticwebapp.staging.config.json docs/staticwebapp.config.json
+
       - name: Get the deployment token of the new Static Web App
         run: |
           set -euo pipefail

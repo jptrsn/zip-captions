@@ -1,5 +1,56 @@
 {
+  "routes": [
+    {
+      "route": "/privacy",
+      "redirect": "https://www.zipsolutions.org/privacy.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/cookies",
+      "redirect": "https://www.zipsolutions.org/cookies.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/robots.txt",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      }
+    },
+    {
+      "route": "/llms.txt",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8"
+      }
+    },
+    {
+      "route": "/llms-full.txt",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8"
+      }
+    },
+    {
+      "route": "/sitemap.xml",
+      "headers": {
+        "Content-Type": "application/xml; charset=utf-8"
+      }
+    }
+  ],
   "navigationFallback": {
-    "rewrite": "/index.html"
+    "rewrite": "/index.html",
+    "exclude": [
+      "/robots.txt",
+      "/sitemap.xml",
+      "/llms.txt",
+      "/llms-full.txt",
+      "/manifest.webmanifest",
+      "/favicon.ico",
+      "/.well-known/*",
+      "/assets/*",
+      "/*.css",
+      "/*.js",
+      "/*.png",
+      "/*.svg",
+      "/*.ico"
+    ]
   }
 }

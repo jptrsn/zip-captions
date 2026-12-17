@@ -1,7 +1,7 @@
 <div class="bg-primary text-light gap-3 items-center p-2" [ngClass]="{'pwa-title-bar': windowControlsOverlay(), 'flex flex-row': !windowControlsOverlay()}" [@growshrink]="isActive() && !windowControlsOverlay()">
 
   <!-- App Icon with return-to-home route -->
-  <button class="flex" [routerLink]="['']" [disabled]="activeRoute() === '/'">
+  <button class="flex" [routerLink]="['']" [disabled]="activeRoute() === '/'" [attr.aria-label]="'ROUTES.home' | translate">
     <ng-icon name="zipCaptionsLogo" [size]="windowControlsOverlay() || (isActive() && !isBroadcasting()) ? '24' : '48'"></ng-icon>
   </button>
 
@@ -36,9 +36,9 @@
   <ng-container *ngIf="activeRoute() !== '/stream' && !isViewerRoute()" [ngSwitch]="showRecordButton()">
     <app-audio-input-enable *ngSwitchCase="true"></app-audio-input-enable>
     <app-recognition-enable *ngSwitchCase="false"></app-recognition-enable>
-    <button *ngIf="!isActive() && activeRoute() === '/'" class="btn btn-circle btn-ghost tooltip tooltip-bottom" [ngClass]="{'btn-sm': windowControlsOverlay()}" [attr.data-tip]="'ROUTES.stream' | translate" routerLink="stream">
+    <a *ngIf="!isActive() && activeRoute() === '/'" class="btn btn-circle btn-ghost tooltip tooltip-bottom" [ngClass]="{'btn-sm': windowControlsOverlay()}" [attr.data-tip]="'ROUTES.stream' | translate" [attr.aria-label]="'ROUTES.stream' | translate" routerLink="stream">
       <ng-icon name="tablerBuildingBroadcastTower"></ng-icon>
-    </button>
+    </a>
   </ng-container>
 
   <!-- Pop the captions out into a Picture-in-Picture window -->
@@ -87,9 +87,9 @@
 
         <ng-template #routeButton>
 
-          <button *ngIf="item.routerOutlet; else linkButton" [attr.data-testid]="'zc-header-nav-' + (item.label === 'auth' ? 'account' : (item.label === 'about_us' ? 'about' : item.label))" [routerLink]="activeRoute() === item.routerOutlet ? null : item.routerOutlet" [ngClass]="{'text-lg': largeText}">
+          <a *ngIf="item.routerOutlet; else linkButton" [attr.data-testid]="'zc-header-nav-' + (item.label === 'auth' ? 'account' : (item.label === 'about_us' ? 'about' : item.label))" [routerLink]="activeRoute() === item.routerOutlet ? null : item.routerOutlet" [attr.aria-current]="activeRoute() === item.routerOutlet ? 'page' : null" [ngClass]="{'text-lg': largeText}">
             {{'ROUTES.' + item.label | translate }}
-          </button>
+          </a>
 
           <ng-template #linkButton>
             <a [href]="item.href" target="_blank" class="flex" [ngClass]="{'text-lg': largeText}">
