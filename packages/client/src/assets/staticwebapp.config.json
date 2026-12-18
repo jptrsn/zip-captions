@@ -33,6 +33,59 @@
       "headers": {
         "Content-Type": "application/xml; charset=utf-8"
       }
+    },
+    {
+      "route": "/stream",
+      "rewrite": "/index.html"
+    },
+    {
+      "route": "/stream/*",
+      "rewrite": "/index.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    },
+    {
+      "route": "/settings",
+      "rewrite": "/index.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    },
+    {
+      "route": "/settings/*",
+      "rewrite": "/index.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    },
+    {
+      "route": "/auth",
+      "rewrite": "/index.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    },
+    {
+      "route": "/auth/*",
+      "rewrite": "/index.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    },
+    {
+      "route": "/user",
+      "rewrite": "/index.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    },
+    {
+      "route": "/user/*",
+      "rewrite": "/index.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      }
     }
   ],
   "navigationFallback": {

@@ -1,2 +1,4 @@
+# Allow crawling on staging so search engines fetch pages and observe the
+# global `X-Robots-Tag: noindex, nofollow` response header from Azure SWA.
 User-agent: *
-Disallow: /
+Allow: /
