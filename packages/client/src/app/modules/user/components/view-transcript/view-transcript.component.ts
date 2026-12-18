@@ -152,7 +152,8 @@ export class ViewTranscriptComponent {
         }
         text += `\r\n`;
       } else if (format === 'vtt') {
-        text += `${transcript.title}\r\n\r\n`;
+        const headerTitle = (transcript.title || '').replace(/[\r\n]+/g, ' ').replace(/-->/g, '->').trim();
+        text += headerTitle ? `WEBVTT - ${headerTitle}\r\n\r\n` : `WEBVTT\r\n\r\n`;
       }
       for (const s of segments) {
         const st = this._parseElapsed(tStart, s.start.getTime(), format === 'vtt');
