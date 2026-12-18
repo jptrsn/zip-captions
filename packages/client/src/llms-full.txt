@@ -18,7 +18,7 @@ Zip Captions was created by educators and software developers to ensure live acc
 Zip Captions separates its data flows clearly and transparently:
 
 - **Application & UI**: Zero third-party analytics or ad trackers. Essential cookies/local storage are used only for user preferences (theme, font, language, layout) and optional session authentication.
-- **Encrypted Local Transcripts**: When signed in with transcription enabled, transcripts are stored strictly locally in a per-user browser IndexedDB database encrypted with a per-browser local key derived via the server's `/dbToken` endpoint (`dexie-encrypted`). Transcripts are not uploaded to Zip Captions servers, and deleting your account deletes the local transcript database on that device.
+- **Encrypted Local Transcripts**: When signed in with transcription enabled, transcripts are stored strictly locally in a per-user browser IndexedDB database encrypted with a per-browser local key derived via the server's `/dbToken` endpoint (`dexie-encrypted`). Transcripts are not uploaded to Zip Captions servers.
 - **On-Device Live Translation**: Uses the browser's built-in Chrome Translator API (`Translator`). Translation models run locally on the user's device, so no external translation service receives caption text. (Captions shared by the user to broadcast viewers or OBS Studio go only to those user-chosen destinations.)
 - **Peer-to-Peer Caption Broadcasting**: Uses WebRTC (`PeerJS`) to stream captions directly between the broadcaster and connected viewers. Room access can be protected with a join code, and users receive an explicit privacy notice regarding peer IP visibility before enabling peer connections.
 - **Speech Recognition Engines (User Choice)**:
