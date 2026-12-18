@@ -2,7 +2,10 @@
   <div *ngFor="let entry of contents; index as i" class="flex-auto hero">
     <div class="hero-content text-center bg-base-200 rounded-xl">
       <div class="max-w-md">
-        <h1 class="text-5xl font-bold">{{entry.heading | translate}}</h1>
+        <h1 *ngIf="i === 0; else subHeading" class="text-5xl font-bold">{{entry.heading | translate}}</h1>
+        <ng-template #subHeading>
+          <h2 class="text-5xl font-bold">{{entry.heading | translate}}</h2>
+        </ng-template>
         <p class="py-6">{{entry.body | translate}}</p>
       </div>
     </div>

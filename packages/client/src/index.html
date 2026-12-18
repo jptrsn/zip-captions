@@ -1,18 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8"/>
-    <title>ZipCaptions</title>
-    <base href="/"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="description" content="Zip Captions provides a free, easy to use live captions experience which lives right inside your browser. No ads, just accessibility.">
-    <link rel="canonical" href="https://zipcaptions.app">
-    <link rel="icon" type="image/svg" href="assets/icons/basic_icon_white.svg"/>
-    <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#1976d2">
-</head>
+    <meta charset="utf-8" />
+    <title>Zip Captions — Free, Privacy-First Live Captions &amp; Transcripts in Your Browser</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Free, ad-free, privacy-first live captioning in your browser. Encrypted local transcripts (TXT/SRT/VTT), on-device live translation, P2P broadcasting, OBS Studio &amp; Picture-in-Picture." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://zipcaptions.app/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/basic_icon_white.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#1976d2" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zip Captions" />
+    <meta property="og:title" content="Zip Captions — Free, Privacy-First Live Captions &amp; Transcripts in Your Browser" />
+    <meta property="og:description" content="Free, ad-free, privacy-first live captioning in your browser. Encrypted local transcripts (TXT/SRT/VTT), on-device live translation, P2P broadcasting, OBS Studio &amp; Picture-in-Picture." />
+    <meta property="og:url" content="https://zipcaptions.app/" />
+    <meta property="og:image" content="https://zipcaptions.app/assets/screenshots/screenshot-landing-desktop_1919x934.png" />
+    <meta property="og:image:width" content="1919" />
+    <meta property="og:image:height" content="934" />
+    <meta property="og:image:alt" content="Zip Captions free browser-based live captioning and speech-to-text interface" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Zip Captions — Free, Privacy-First Live Captions &amp; Transcripts in Your Browser" />
+    <meta name="twitter:description" content="Free, ad-free, privacy-first live captioning in your browser. Encrypted local transcripts (TXT/SRT/VTT), on-device live translation, P2P broadcasting, OBS Studio &amp; Picture-in-Picture." />
+    <meta name="twitter:image" content="https://zipcaptions.app/assets/screenshots/screenshot-landing-desktop_1919x934.png" />
+    <meta name="twitter:image:alt" content="Zip Captions free browser-based live captioning and speech-to-text interface" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://zipcaptions.app/#app",
+            "name": "Zip Captions",
+            "alternateName": "ZipCaptions",
+            "url": "https://zipcaptions.app/",
+            "description": "Free, ad-free, privacy-first live captioning and speech-to-text web application with encrypted local transcripts (TXT, SRT, VTT), on-device live translation, peer-to-peer WebRTC broadcasting, OBS Studio integration, and Document Picture-in-Picture.",
+            "applicationCategory": "UtilitiesApplication",
+            "applicationSubCategory": "Accessibility & Live Captioning",
+            "operatingSystem": "Web, Windows, macOS, Linux, ChromeOS, Android",
+            "browserRequirements": "Modern desktop or mobile browser (Chrome, Edge, or Safari recommended)",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+            "screenshot": "https://zipcaptions.app/assets/screenshots/screenshot-landing-desktop_1919x934.png",
+            "softwareHelp": {
+              "@type": "CreativeWork",
+              "url": "https://help.zipcaptions.app"
+            },
+            "installUrl": "https://zipcaptions.app/",
+            "downloadUrl": "https://play.google.com/store/apps/details?id=app.zipcaptions.twa",
+            "accessibilityFeature": [
+              "captions",
+              "highContrastDisplay",
+              "displayTransformability",
+              "readingOrder"
+            ],
+            "inLanguage": [
+              "en",
+              "fr",
+              "es",
+              "de",
+              "it",
+              "pt",
+              "id",
+              "pl",
+              "uk",
+              "ar",
+              "zh"
+            ],
+            "availableLanguage": [
+              "French",
+              "English",
+              "Spanish",
+              "German",
+              "Italian",
+              "Portuguese",
+              "Ukrainian",
+              "Arabic",
+              "Chinese",
+              "Japanese",
+              "Korean",
+              "Hindi",
+              "Vietnamese",
+              "Russian",
+              "Dutch",
+              "Polish",
+              "Turkish"
+            ],
+            "author": {
+              "@id": "https://zipcaptions.app/#org"
+            },
+            "publisher": {
+              "@id": "https://zipcaptions.app/#org"
+            },
+            "featureList": [
+              "Free, ad-free real-time browser live captioning and speech-to-text with no account required",
+              "Privacy-first architecture with zero third-party analytics or tracking, and no account or personal data required for core live captioning",
+              "Locally encrypted transcript recording (per-user IndexedDB encrypted with a per-browser local key via dexie-encrypted), inline editing, profanity masking, and export to TXT, SRT, and VTT",
+              "On-device live translation via Chrome Translator API (no text sent to translation servers), with split bilingual (stacked or side-by-side), translated-only, and original-only layouts",
+              "Peer-to-peer WebRTC live caption broadcasting with static or randomized room IDs, optional join codes, and broadcaster-to-viewer translation so phones can read translations",
+              "Native OBS Studio WebSocket integration (CEA-608 stream captions) working simultaneously with live captioning and broadcasting",
+              "Document Picture-in-Picture always-on-top floating caption window with built-in translation view toggle",
+              "Choice of speech recognition engines: always-free browser Web Speech API or optional Microsoft Azure Cognitive Services across 70+ regional dialects including bilingual locales",
+              "Accessibility-first display customization with Atkinson Hyperlegible (default), Lexend, and 6 more fonts, 30+ color themes, 13 text sizes, 6 line heights, bottom-up/top-down text flow, Screen Wake Lock, and cross-device settings sync",
+              "Installable Progressive Web App (PWA) with Window Controls Overlay, Microsoft Edge Side Panel support, Android TWA, and open-source GPL-3.0 codebase"
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://zipcaptions.app/#org",
+            "name": "Zip Solutions",
+            "url": "https://www.zipsolutions.org/",
+            "logo": "https://zipcaptions.app/assets/icons/android-launchericon-512-512.png",
+            "sameAs": [
+              "https://github.com/jptrsn/zip-captions",
+              "https://www.zipsolutions.org/",
+              "https://help.zipcaptions.app",
+              "https://patreon.com/zipcaptions",
+              "https://discord.gg/Swe2JeHnPc",
+              "https://play.google.com/store/apps/details?id=app.zipcaptions.twa"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://zipcaptions.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Zip Captions free and ad-free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Zip Captions is 100% free for core live captioning, transcripts, broadcasting, OBS integration, and on-device translation, with no ads and no account required to start captioning. The project is open-source (GPL-3.0) and community-supported via Patreon."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Zip Captions protect my privacy?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Zip Captions uses zero third-party analytics or tracking scripts and collects no unnecessary personal data. Transcripts are stored locally on your device in an encrypted IndexedDB database, and live translation runs on-device via the browser's Translator API. For speech recognition, you choose between your browser's Web Speech API or optional Azure Cognitive Services."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can Zip Captions save and export transcripts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. When signed in and transcription is enabled, Zip Captions records captions locally in your browser in a per-user IndexedDB database encrypted with a per-browser local key (dexie-encrypted). You can review, edit, mask profanity, and export transcripts as .txt, .srt, or .vtt subtitle files."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Zip Captions support live translation?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. On supported desktop Chromium browsers (Chrome 138+ or Edge 148+), Zip Captions translates live captions entirely on your device across 17 languages without sending text to external translation servers. You can display split bilingual (stacked or side-by-side), translated-only, or original-only captions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I broadcast live captions to an audience's phones or devices?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Zip Captions supports peer-to-peer WebRTC broadcasting with randomized or static room IDs and optional join codes. Audience members can join on their own phone, tablet, or computer, and receive translations broadcast from the host or translate on their own device."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Zip Captions work with OBS Studio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Zip Captions connects directly to OBS Studio via obs-websocket to send CEA-608 closed captions to your livestream—simultaneously with on-screen captioning and peer broadcasting—and lets you choose whether OBS receives original or translated captions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Zip Captions a WebCaptioner alternative?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Zip Captions is a free, open-source, browser-based WebCaptioner alternative built by educators and developers for classrooms, events, live streams, and everyday accessibility. It runs in Chrome, Edge, and Safari, installs as a PWA or Android app, and includes Picture-in-Picture floating captions, OBS integration, and local transcript export."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
   <body>
     <app-root></app-root>
-    <noscript>Please enable JavaScript to continue using this application.</noscript>
-</body>
+    <noscript>
+      <p>
+        Zip Captions provides free, ad-free, privacy-first live captions, locally encrypted transcripts (TXT, SRT, VTT),
+        on-device live translation, peer-to-peer broadcasting, and OBS Studio closed captions in your browser.
+        Please enable JavaScript to launch the app, or visit
+        <a href="https://help.zipcaptions.app">help.zipcaptions.app</a> for documentation.
+      </p>
+    </noscript>
+  </body>
 </html>

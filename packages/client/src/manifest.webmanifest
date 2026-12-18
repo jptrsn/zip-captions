@@ -2,7 +2,7 @@
   "name": "Zip Captions",
   "short_name": "ZipCaptions",
   "id": "/",
-  "description": "Zip Captions provides a free, easy to use live captions experience which lives right inside your browser. No ads, just accessibility.",
+  "description": "Free, ad-free, privacy-first live captioning in your browser. Encrypted local transcripts (TXT/SRT/VTT), on-device live translation, P2P broadcasting, OBS Studio & Picture-in-Picture.",
   "theme_color": "#1976d2",
   "background_color": "#fafafa",
   "display": "fullscreen",
@@ -11,7 +11,10 @@
   "dir": "ltr",
   "lang": "en",
   "categories": [
-    "utilities"
+    "accessibility",
+    "utilities",
+    "education",
+    "productivity"
   ],
   "edge_side_panel": {
     "preferred_width": 420

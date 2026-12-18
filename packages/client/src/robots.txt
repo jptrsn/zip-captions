@@ -1,0 +1,55 @@
+# Zip Captions (https://zipcaptions.app)
+# llms.txt: https://zipcaptions.app/llms.txt
+# llms-full.txt: https://zipcaptions.app/llms-full.txt
+
+User-agent: Googlebot
+Allow: /
+Disallow: /auth/
+Disallow: /user/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /auth/
+Disallow: /user/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /auth/
+Disallow: /user/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /auth/
+Disallow: /user/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /auth/
+Disallow: /user/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /auth/
+Disallow: /user/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /auth/
+Disallow: /user/
+
+User-agent: Applebot
+Allow: /
+Disallow: /auth/
+Disallow: /user/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /auth/
+Disallow: /user/
+
+User-agent: *
+Allow: /
+Disallow: /auth/
+Disallow: /user/
+
+Sitemap: https://zipcaptions.app/sitemap.xml

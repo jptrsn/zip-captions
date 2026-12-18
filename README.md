@@ -1,7 +1,29 @@
 # ZipCaptions
 **Free Speech-To-Text In Your Browser**
 
-ZipCaptions is a platform that allows users to generate text from a given audio source, using only your web browser. Zip Captions has never been and never will be pay-to-play: we believe that accessibility needs to be freely available.
+ZipCaptions is a free, ad-free, open-source (GPL-3.0) platform that generates live captions from an audio source right inside your web browser ([zipcaptions.app](https://zipcaptions.app)). Zip Captions has never been and never will be pay-to-play: we believe that accessibility needs to be freely available.
+
+## Key Features
+
+| Capability | What Zip Captions Provides |
+| :--- | :--- |
+| **Free Live Captioning** | Real-time browser speech-to-text with no ads, no paywall, and no required login (Chrome, Edge, Safari). |
+| **Privacy-First Architecture** | Zero third-party analytics, ad trackers, or unnecessary PII collection. |
+| **Encrypted Local Transcripts** | Saves transcripts locally in a per-user browser IndexedDB database encrypted with a per-browser local key (`dexie-encrypted`), inline editing, profanity masking, and `.txt`, `.srt`, and `.vtt` export. |
+| **On-Device Live Translation** | Real-time translation across 17 languages via Chrome's built-in Translator API (no text sent to translation servers), with split bilingual (stacked/side-by-side), translated-only, and original-only layouts. |
+| **P2P Caption Broadcasting** | Stream live captions over WebRTC to audience phones, tablets, or laptops with static or randomized Room IDs, optional join codes, and broadcaster-to-viewer translation. |
+| **OBS Studio Integration** | Connects directly via `obs-websocket` to send CEA-608 stream captions (original or translated) simultaneously with on-screen captioning and broadcasts. |
+| **Document Picture-in-Picture** | Pops captions into an always-on-top floating window with an inline original/translated view toggle. |
+| **Multilingual & Dialect Support** | 11 UI languages, 70+ regional speech dialects, and bilingual recognition dialects. |
+| **Accessibility-First Display** | Atkinson Hyperlegible (default), Lexend, and 6 more fonts, 30+ themes, 13 text sizes, 6 line heights, bottom-up/top-down flow, Screen Wake Lock, and cross-device settings sync. |
+| **Installable PWA & Extensions** | Desktop/mobile PWA (Window Controls Overlay, Edge Side Panel), Android TWA on Google Play, and companion Chrome extension. |
+
+## Privacy-First Architecture
+
+- **No Tracking or Ads**: Zip Captions ships with zero third-party analytics or tracking scripts.
+- **Local Encrypted Storage**: Transcripts remain on your device in a per-user IndexedDB store (`dexie-encrypted`) encrypted with a per-browser local key.
+- **On-Device Translation**: Live translation runs locally via the browser's Translator API without sending caption text to external translation servers.
+- **Transparent Speech Engine Choice**: Use the always-free browser Web Speech API (audio sent directly to your browser's speech provider) or optional Microsoft Azure Cognitive Services (secure WebSocket with 60 tokens/minute; Patreon supporters receive monthly free tokens automatically).
 
 ## Support
 We accept monetary support through [Patreon](https://patreon.com/zipcaptions). Any contributions are put toward offsetting the operating costs (such as they are) or implementing new features. We operate without any formal financial backers or sponsorhips, and have no corporate backers in any form. This is an entirely community-supported endeavour.

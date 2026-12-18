@@ -1,0 +1,28 @@
+# Zip Captions
+
+> Free, ad-free, privacy-first live captioning and speech-to-text in your web browser, built by educators and developers at Zip Solutions for accessibility without paywalls.
+
+Zip Captions runs directly in modern browsers (Chrome, Edge, and Safari) with no account required for core captioning, zero third-party analytics or tracking, locally encrypted transcripts, on-device live translation, peer-to-peer WebRTC broadcasting, Document Picture-in-Picture, and native OBS Studio integration.
+
+## Core Features
+
+- **Free Live Captioning**: Real-time browser speech-to-text with no ads, no paywall, and no required login.
+- **Privacy-First Architecture**: Zero third-party tracking, analytics, or ad scripts; transcripts stay encrypted on your device; live translation runs on-device via the browser's Translator API.
+- **Encrypted Local Transcripts**: Records captions locally in a per-user IndexedDB database encrypted with a per-browser local key (`dexie-encrypted`), supporting inline editing, profanity masking, and `.txt`, `.srt`, and `.vtt` export.
+- **On-Device Live Translation**: Real-time translation across 17 languages via Chrome's built-in Translator API (Chrome 138+ / Edge 148+ desktop), with split bilingual (stacked or side-by-side), translated-only, and original-only layouts.
+- **Peer-to-Peer Caption Broadcasting**: Stream live captions over WebRTC to audience phones, tablets, or laptops using static or randomized Room IDs and optional join codes—including broadcaster-supplied translations for mobile viewers.
+- **OBS Studio Integration**: Connect directly via `obs-websocket` to send CEA-608 closed captions (original or translated) simultaneously with on-screen captions and broadcasts.
+- **Document Picture-in-Picture**: Pop captions out into an always-on-top floating window with an inline original/translated view toggle.
+- **Accessibility-First Display**: Ships with Atkinson Hyperlegible (default), Lexend, and 6 more fonts, 30+ themes, 13 text sizes, 6 line heights, bottom-up or top-down text flow, Screen Wake Lock, and 70+ spoken dialects (including bilingual locales).
+- **Installable Cross-Platform App**: Works as a desktop/mobile PWA (Window Controls Overlay, Microsoft Edge Side Panel), Android TWA on Google Play, and open-source GPL-3.0 project.
+
+## Documentation & Links
+
+- [Full Technical & Feature Specification](https://zipcaptions.app/llms-full.txt): Complete, citation-ready reference of features, privacy model, supported languages, and FAQs.
+- [Zip Captions App](https://zipcaptions.app/): Launch live captions directly in your browser.
+- [Broadcast & Watch Streams](https://zipcaptions.app/stream): Start or join a peer-to-peer live caption session.
+- [Help & Guides](https://help.zipcaptions.app): Setup guides for OBS Studio, translations, transcripts, and browser extensions.
+- [Zip Solutions](https://www.zipsolutions.org/): Parent accessibility organization, story, advisory board, and policies.
+- [GitHub Repository](https://github.com/jptrsn/zip-captions): Open-source GPL-3.0 source code and issue tracker.
+- [Google Play Store](https://play.google.com/store/apps/details?id=app.zipcaptions.twa): Android Trusted Web Activity (TWA) app.
+- [Patreon](https://patreon.com/zipcaptions) & [Discord](https://discord.gg/Swe2JeHnPc): Community support and discussion.

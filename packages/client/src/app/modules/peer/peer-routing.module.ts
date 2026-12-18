@@ -7,8 +7,32 @@ import { PeerHomeComponent } from './components/peer-home/peer-home.component';
 
 const routes: Routes = [
   { path: '', component: PeerHomeComponent, children: [
-    { path: '', component: PeerLandingComponent, canDeactivate: [activeStreamGuard] },
-    { path: ':id', component: ViewBroadcastComponent, canDeactivate: [activeStreamGuard] }
+    {
+      path: '',
+      component: PeerLandingComponent,
+      canDeactivate: [activeStreamGuard],
+      data: {
+        seo: {
+          title: 'Broadcast & Watch Live Captions Across Devices — Zip Captions',
+          description:
+            'Stream live closed captions peer-to-peer to audience phones, tablets, or laptops with optional join codes and real-time translation.',
+          robots: 'index, follow',
+          canonicalPath: '/stream',
+        },
+      },
+    },
+    {
+      path: ':id',
+      component: ViewBroadcastComponent,
+      canDeactivate: [activeStreamGuard],
+      data: {
+        seo: {
+          title: 'Live Caption Broadcast — Zip Captions',
+          description: 'Watch a live peer-to-peer Zip Captions broadcast session.',
+          robots: 'noindex, nofollow',
+        },
+      },
+    }
     ]
   }
   // { path: '', component: PeerLandingComponent, canDeactivate: [activeStreamGuard] },

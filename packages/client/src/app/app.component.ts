@@ -15,6 +15,7 @@ import { setDefaultDialect } from './actions/settings.actions';
 import { StorageService } from './services/storage.service';
 import { KeyboardShortcutsService } from './services/keyboard-shortcuts/keyboard-shortcuts.service';
 import { ObsCaptionFeedService } from './services/obs-connection/obs-caption-feed.service';
+import { SeoService } from './services/seo/seo.service';
 
 @Component({
   selector: 'app-root',
@@ -34,9 +35,10 @@ export class AppComponent {
               private storage: StorageService,
               private shortcutsService: KeyboardShortcutsService,
               // Injected so OBS captions are sent from any page
-              private obsCaptionFeed: ObsCaptionFeedService) {
+              private obsCaptionFeed: ObsCaptionFeedService,
+              private seo: SeoService) {
 
-    AvailableLanguages.forEach((lang) => this.translate.reloadLang(lang));
+    this.seo.init();
 
 		if ('languages' in navigator) {
 			const defaultLanguage = navigator.languages.find((l) => AvailableLanguages.some((al) => al === l));
