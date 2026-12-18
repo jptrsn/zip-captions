@@ -122,10 +122,21 @@ describe('ViewTranscriptComponent', () => {
     expect(anchor?.getAttribute('download')).toBe('Sunday.srt');
   });
 
-  it('downloads VTT with a title line and dot milliseconds', async () => {
+  it('downloads VTT with a WEBVTT header, title, and dot milliseconds', async () => {
     create();
     component.download('vtt');
-    expect(await downloaded()).toBe('Sunday\r\n\r\n1\r\n00:00:00.000 --> 00:00:01.500\r\nHello\r\n\r\n2\r\n00:00:02.000 --> 00:00:05.000\r\nWorld\r\n\r\n');
+    expect(await downloaded()).toBe('WEBVTT - Sunday\r\n\r\n1\r\n00:00:00.000 --> 00:00:01.500\r\nHello\r\n\r\n2\r\n00:00:02.000 --> 00:00:05.000\r\nWorld\r\n\r\n');
     expect(blobs[0].type).toBe('text/vtt;charset=utf-8');
+  });
+
+  it('emits a bare WEBVTT header when title is blank and sanitizes newlines or arrows in the title', async () => {
+    transcript.title = '   ';
+    create();
+    component.download('vtt');
+    expect(await downloaded()).toMatch(/^WEBVTT\r\n\r\n1\r\n/);
+
+    transcript.title = 'Line 1\r\nLine 2 --> Cue';
+    component.download('vtt');
+    expect(await downloaded()).toMatch(/^WEBVTT - Line 1 Line 2 -> Cue\r\n\r\n1\r\n/);
   });
 });
