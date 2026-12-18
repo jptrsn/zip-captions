@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { Action } from '@ngrx/store';
-import { merge, Subject } from 'rxjs';
+import { merge, of, Subject } from 'rxjs';
 import { RecognitionActions } from '../actions/recogntion.actions';
 import { RecognitionService } from '../modules/media/services/recognition.service';
 import { TranscriptionService } from '../modules/media/services/transcription.service';
@@ -13,16 +13,18 @@ describe('RecognitionEffects', () => {
   let actions$: Subject<Action>;
   let effects: RecognitionEffects;
   let recognitionService: { pauseRecognition: jest.Mock; resumeRecognition: jest.Mock };
+  let transcriptionService: { deleteDatabase: jest.Mock };
 
   beforeEach(() => {
     actions$ = new Subject<Action>();
     recognitionService = { pauseRecognition: jest.fn(), resumeRecognition: jest.fn() };
+    transcriptionService = { deleteDatabase: jest.fn(() => of(undefined)) };
     TestBed.configureTestingModule({
       providers: [
         RecognitionEffects,
         provideMockActions(() => actions$),
         { provide: RecognitionService, useValue: recognitionService },
-        { provide: TranscriptionService, useValue: {} },
+        { provide: TranscriptionService, useValue: transcriptionService },
         { provide: StorageService, useValue: {} },
         { provide: ChromeTranslatorService, useValue: {} },
       ]
@@ -72,6 +74,18 @@ describe('RecognitionEffects', () => {
         RecognitionActions.error({ error: 'Not allowed' }),
         RecognitionActions.resumeSuccess(),
       ]);
+    });
+  });
+
+  describe('deleteTranscriptDatabase$', () => {
+    it('forwards the userId to deleteDatabase and emits deleteTranscriptDBSuccess', () => {
+      const emitted: Action[] = [];
+      effects.deleteTranscriptDatabase$.subscribe((action) => emitted.push(action));
+
+      actions$.next(RecognitionActions.deleteTranscriptDB({ userId: 'u1' }));
+
+      expect(transcriptionService.deleteDatabase).toHaveBeenCalledWith('u1');
+      expect(emitted).toEqual([RecognitionActions.deleteTranscriptDBSuccess()]);
     });
   });
 });

@@ -14,6 +14,9 @@ export class TranscriptionService {
   private lastTimestamp?: Date;
   private key: string;
   private dbInitialized: boolean;
+  private initPromise?: Promise<void>;
+  private createTranscriptPromise?: Promise<number>;
+  private initGeneration = 0;
   private userEndpoint: string;
 
   constructor(@Inject(LocalDbService) private localDb: LocalDbService,
@@ -37,31 +40,76 @@ export class TranscriptionService {
   }
 
   async initTranscriptDatabase(userId: string): Promise<void> {
-    const resp = await firstValueFrom(this.http.post<{token: string}>(`${this.userEndpoint}/dbToken`, { key: this.key}));
-    const encoded = this._stringToBytes(resp.token);
-    await this.localDb.init(userId, encoded);
-    this.dbInitialized = true;
+    const generation = ++this.initGeneration;
+    this.dbInitialized = false;
+    const promise = (async () => {
+      const resp = await firstValueFrom(this.http.post<{token: string}>(`${this.userEndpoint}/dbToken`, { key: this.key}));
+      if (generation !== this.initGeneration) {
+        return;
+      }
+      const encoded = this._stringToBytes(resp.token);
+      await this.localDb.init(userId, encoded);
+      if (generation !== this.initGeneration) {
+        await this.localDb.deInitDatabase();
+        return;
+      }
+      this.dbInitialized = true;
+    })();
+    this.initPromise = promise;
+    try {
+      await promise;
+    } finally {
+      if (this.initPromise === promise) {
+        this.initPromise = undefined;
+      }
+    }
   }
 
   async deInitTranscriptDatabase(): Promise<void> {
+    this.initGeneration++;
+    this.initPromise = undefined;
+    this.createTranscriptPromise = undefined;
     this.transcriptId = undefined;
     this.lastTimestamp = undefined;
-    await this.localDb.deInitDatabase();
     this.dbInitialized = false;
+    await this.localDb.deInitDatabase();
   }
 
   dbIsInitialized(): boolean {
     return !!this.dbInitialized;
   }
 
-  async createTranscript(title?: string): Promise<number> {
-    const transcriptTitle = title ? title : await firstValueFrom(this.translate.get('TRANSCRIPT.blankTitle'));
-    this.transcriptId = await this.localDb.createTranscript(transcriptTitle);
-    this.lastTimestamp = new Date();
-    return this.transcriptId;
+  createTranscript(title?: string): Promise<number> {
+    const promise = (async () => {
+      if (this.initPromise) {
+        await this.initPromise;
+      }
+      if (!this.dbInitialized) {
+        throw new Error('Transcript database is not initialized');
+      }
+      const transcriptTitle = title ? title : await firstValueFrom(this.translate.get('TRANSCRIPT.blankTitle'));
+      this.transcriptId = await this.localDb.createTranscript(transcriptTitle);
+      this.lastTimestamp = new Date();
+      return this.transcriptId;
+    })();
+    this.createTranscriptPromise = promise;
+    return promise.finally(() => {
+      if (this.createTranscriptPromise === promise) {
+        this.createTranscriptPromise = undefined;
+      }
+    });
   }
 
   async createTranscriptSegment(text: string, start: Date | undefined): Promise<number> {
+    if (this.createTranscriptPromise) {
+      await this.createTranscriptPromise.catch(() => undefined);
+    }
+    if (this.initPromise) {
+      await this.initPromise;
+    }
+    if (!this.dbInitialized) {
+      throw new Error('Transcript database is not initialized');
+    }
     if (this.transcriptId === undefined) {
       throw new Error('No transcript ID set');
     }
@@ -114,8 +162,14 @@ export class TranscriptionService {
     return this.localDb.deleteTranscript(transcriptId);
   }
 
-  deleteDatabase(): Observable<void> {
-    return from(this.localDb.deleteDatabase())
+  deleteDatabase(userId?: string): Observable<void> {
+    this.initGeneration++;
+    this.initPromise = undefined;
+    this.createTranscriptPromise = undefined;
+    this.transcriptId = undefined;
+    this.lastTimestamp = undefined;
+    this.dbInitialized = false;
+    return from(this.localDb.deleteDatabase(userId))
   }
 
   // https://codereview.stackexchange.com/a/3589/75693

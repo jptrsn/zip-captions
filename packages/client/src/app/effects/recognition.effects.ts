@@ -139,7 +139,7 @@ export class RecognitionEffects {
   deleteTranscriptDatabase$ = createEffect(() =>
 		this.actions$.pipe(
 			ofType(RecognitionActions.deleteTranscriptDB),
-			switchMap(() => this.transcription.deleteDatabase()
+			switchMap(({ userId }) => this.transcription.deleteDatabase(userId)
 			.pipe(
 					map(() => RecognitionActions.deleteTranscriptDBSuccess()),
 					catchError((err) => of(RecognitionActions.deleteTranscriptDBError({ error: err.message })))

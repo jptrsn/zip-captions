@@ -30,7 +30,7 @@ export const RecognitionActions = createActionGroup({
     'Finalize Transcript': emptyProps(),
     'Finalize Transcript Success': emptyProps(),
     'Finalize Transcript Failure': props<{ error: string }>(),
-    'Delete Transcript DB': emptyProps(),
+    'Delete Transcript DB': props<{ userId?: string }>(),
     'Delete Transcript DB Success': emptyProps(),
     'Delete Transcript DB Error': props<{ error: string}>(),
 		'Set Engine': props<{engine: 'web' | 'azure' }>(),
