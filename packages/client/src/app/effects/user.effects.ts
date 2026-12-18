@@ -1,16 +1,20 @@
 import { Injectable } from "@angular/core";
+import { Store } from "@ngrx/store";
 import { UserService } from "../modules/user/services/user.service";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { AuthActions } from "../actions/auth.actions";
-import { catchError, map, of, switchMap, tap } from "rxjs";
+import { catchError, map, of, switchMap, tap, withLatestFrom } from "rxjs";
+import { AppState } from "../models/app.model";
 import { UserActions } from "../actions/user.actions";
 import { SettingsActions } from "../modules/settings/models/settings.model";
 import { RecognitionActions } from "../actions/recogntion.actions";
+import { selectUserId } from "../selectors/user.selector";
 
 @Injectable()
 export class UserEffects {
   constructor(private actions$: Actions,
-              private userService: UserService) {}
+              private userService: UserService,
+              private store: Store<AppState>) {}
 
     loadUser$ = createEffect(() =>
       this.actions$.pipe(
@@ -103,9 +107,10 @@ export class UserEffects {
     deleteAccount$ = createEffect(() =>
       this.actions$.pipe(
         ofType(UserActions.deleteAccount),
-        switchMap(({ reason }) => this.userService.deleteAccount(reason)
+        withLatestFrom(this.store.select(selectUserId)),
+        switchMap(([{ reason }, userId]) => this.userService.deleteAccount(reason)
           .pipe(
-            switchMap(() => [UserActions.deleteAccountSuccess(), AuthActions.logout(), RecognitionActions.deleteTranscriptDB()]),
+            switchMap(() => [UserActions.deleteAccountSuccess(), AuthActions.logout(), RecognitionActions.deleteTranscriptDB({ userId })]),
             catchError((err: any) => of(UserActions.deleteAccountFailure({ error: err.message })))
           )
         )
